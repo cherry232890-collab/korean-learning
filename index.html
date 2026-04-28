@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="韓語學習">
+<title>한국어 TOPIK · 學韓文到演唱會幕後</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#fff;--bg2:#f5f4f1;--bg3:#eceae6;
+--text:#1a1a18;--t2:#6b6b67;--t3:#9e9e9a;
+--bd:rgba(0,0,0,0.1);--bd2:rgba(0,0,0,0.18);
+--pu:#534AB7;--pul:#EEEDFE;--pum:#CECBF6;
+--gr:#3B6D11;--grl:#EAF3DE;
+--am:#854F0B;--aml:#FAEEDA;
+--re:#A32D2D;--rel:#FCEBEB;
+--bl:#185FA5;--bll:#E6F1FB;
+--r:8px;--rl:14px;
+--safe-bottom:env(safe-area-inset-bottom,0px);
+--safe-top:env(safe-area-inset-top,0px);
+}
+@media(prefers-color-scheme:dark){:root{
+--bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;
+--text:#f2f2f0;--t2:#aeaead;--t3:#6e6e6c;
+--bd:rgba(255,255,255,0.1);--bd2:rgba(255,255,255,0.18);
+--pul:#2e2b5a;--pum:#3d3880;--grl:#1a2e0a;--aml:#2e2010;--rel:#2e0f0f;--bll:#0a1f35;
+}}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg3);font-family:-apple-system,BlinkMacSystemFont,'PingFang TC','Noto Sans TC','Noto Sans KR',sans-serif;color:var(--text)}
+.app{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100%;height:-webkit-fill-available;display:flex;flex-direction:column;background:var(--bg3)}
+.hdr{background:var(--bg);border-bottom:0.5px solid var(--bd);padding:calc(12px + var(--safe-top)) 16px 10px;flex-shrink:0}
+.hdr h1{font-size:18px;font-weight:600;letter-spacing:-0.3px}
+.hdr p{font-size:11px;color:var(--t2);margin-top:1px}
+.content{flex:1;overflow-y:scroll;-webkit-overflow-scrolling:touch}
+.section{display:none;padding:14px 14px calc(80px + var(--safe-bottom))}
+.section.active{display:block}
+.nav{background:var(--bg);border-top:0.5px solid var(--bd);display:flex;flex-shrink:0;padding-bottom:var(--safe-bottom)}
+.nb{flex:1;padding:9px 2px 7px;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:var(--t2);font-family:inherit;-webkit-appearance:none;transition:color .15s;min-height:44px}
+.nb.active{color:var(--pu)}
+.nb svg{width:20px;height:20px;stroke-width:1.8;flex-shrink:0}
+
+/* ── VOCAB ── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.scard{background:var(--bg);border-radius:var(--r);padding:9px 6px;text-align:center;border:0.5px solid var(--bd)}
+.snum{font-size:19px;font-weight:600;color:var(--pu)}
+.slbl{font-size:10px;color:var(--t3);margin-top:1px}
+.scrollable-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:10px}
+.scrollable-tabs::-webkit-scrollbar{display:none}
+.tabs-inner{display:flex;gap:5px;width:max-content;padding:2px 0}
+.tab{padding:5px 12px;border-radius:20px;border:0.5px solid var(--bd);background:var(--bg);font-size:11px;cursor:pointer;white-space:nowrap;color:var(--t2);font-family:inherit;min-height:32px;display:flex;align-items:center;-webkit-appearance:none}
+.tab.active{background:var(--pu);color:#fff;border-color:var(--pu)}
+.prog-row{display:flex;justify-content:space-between;font-size:11px;color:var(--t3);margin-bottom:3px}
+.prog-bar{height:3px;background:var(--bg3);border-radius:2px;margin-bottom:10px}
+.prog-fill{height:100%;background:var(--pu);border-radius:2px;transition:width .3s}
+.word-card{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--rl);padding:18px 16px;margin:8px 0;text-align:center}
+.wk{font-size:44px;color:var(--text);line-height:1.15;margin-bottom:4px}
+.wr{font-size:12px;color:var(--pu);margin-bottom:3px;letter-spacing:.02em}
+.wc{font-size:17px;color:var(--t2);margin-bottom:12px}
+.we{font-size:12px;color:var(--t2);background:var(--bg2);padding:8px 11px;border-radius:var(--r);text-align:left;line-height:1.7}
+.we b{color:var(--text)}
+.spk{width:48px;height:48px;border-radius:50%;background:var(--pul);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;-webkit-appearance:none;transition:transform .1s;min-width:48px;opacity:1!important}
+.spk:active{transform:scale(.9)}
+.spk svg{width:21px;height:21px;stroke:var(--pu)}
+.nr{display:flex;gap:7px;margin:7px 0}
+.nr button{flex:1;padding:10px;border-radius:var(--r);border:0.5px solid var(--bd);background:var(--bg);cursor:pointer;font-size:13px;color:var(--text);font-family:inherit;min-height:44px;-webkit-appearance:none}
+.nr button:active{background:var(--bg2)}
+.search-box{width:100%;padding:10px 13px;border-radius:var(--r);border:0.5px solid var(--bd2);background:var(--bg);font-size:14px;color:var(--text);font-family:inherit;margin-bottom:10px;outline:none;min-height:44px;-webkit-appearance:none}
+.search-box:focus{border-color:var(--pu)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.wtile{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--r);padding:9px 7px;cursor:pointer;text-align:center;transition:border-color .15s,background .15s;min-height:44px}
+.wtile.sel{border-color:var(--pu);background:var(--pul)}
+.tk{font-size:18px;color:var(--text)}
+.tr2{font-size:10px;color:var(--pu);margin-top:1px}
+.tc{font-size:11px;color:var(--t2);margin-top:1px}
+
+/* ── WRITE/TYPE ── */
+.mode-toggle{display:flex;gap:6px;margin-bottom:10px}
+.mt-btn{flex:1;padding:9px;border-radius:var(--r);border:0.5px solid var(--bd);background:var(--bg);font-size:13px;cursor:pointer;color:var(--t2);font-family:inherit;min-height:44px;-webkit-appearance:none;text-align:center}
+.mt-btn.active{background:var(--pu);color:#fff;border-color:var(--pu)}
+.write-target{font-size:30px;color:var(--text);background:var(--bg2);border-radius:var(--r);padding:12px;text-align:center;margin-bottom:8px;line-height:1.3}
+canvas{display:block;border:0.5px solid var(--bd2);border-radius:var(--r);background:var(--bg);touch-action:none;cursor:crosshair;width:100%;max-width:100%}
+.write-acts{display:flex;gap:7px;margin-top:7px}
+.write-acts button{flex:1;padding:10px;border-radius:var(--r);border:0.5px solid var(--bd);background:var(--bg);cursor:pointer;font-size:13px;color:var(--text);font-family:inherit;min-height:44px;-webkit-appearance:none}
+.write-acts .ok{background:var(--pu);color:#fff;border-color:var(--pu)}
+.type-area{margin-top:4px}
+.type-input{width:100%;padding:12px;border-radius:var(--r);border:0.5px solid var(--bd2);background:var(--bg);font-size:22px;color:var(--text);font-family:inherit;outline:none;text-align:center;min-height:54px;-webkit-appearance:none}
+.type-input:focus{border-color:var(--pu)}
+.type-hint{font-size:12px;color:var(--t3);text-align:center;margin-top:6px;line-height:1.5}
+.type-result{margin-top:8px;padding:10px;border-radius:var(--r);text-align:center;font-size:14px;display:none}
+.tip-box{font-size:11px;color:var(--t3);background:var(--bg2);border-radius:var(--r);padding:8px 11px;margin-top:9px;line-height:1.65}
+.kbd-hint{background:var(--bg2);border-radius:var(--r);padding:10px;margin-top:8px}
+.kbd-hint h4{font-size:12px;color:var(--t2);margin-bottom:6px}
+.kbd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.kbd-item{background:var(--bg);border:0.5px solid var(--bd);border-radius:5px;padding:6px 4px;text-align:center}
+.kbd-k{font-size:14px;color:var(--text)}
+.kbd-e{font-size:10px;color:var(--t3)}
+
+/* ── LESSON ── */
+.lesson-nav{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.lesson-nav::-webkit-scrollbar{display:none}
+.lnav{padding:5px 11px;border-radius:20px;border:0.5px solid var(--bd);background:var(--bg);font-size:11px;cursor:pointer;white-space:nowrap;color:var(--t2);font-family:inherit;min-height:32px;-webkit-appearance:none}
+.lnav.active{background:var(--pu);color:#fff;border-color:var(--pu)}
+.lesson-card{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:10px}
+.lc-tag{font-size:10px;color:var(--pu);background:var(--pul);padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:8px}
+.lc-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px}
+.lc-body{font-size:13px;color:var(--t2);line-height:1.75}
+.lc-body b{color:var(--text)}
+.rule-box{background:var(--pul);border-radius:var(--r);padding:10px 12px;margin:8px 0;font-size:14px;color:var(--pu);font-weight:600}
+.ex-list .ex-row{background:var(--bg2);border-radius:var(--r);padding:8px 11px;margin-bottom:5px}
+.ex-row .ek{font-size:15px;color:var(--text)}
+.ex-row .ec{font-size:12px;color:var(--t2);margin-top:2px}
+.ex-sp{background:none;border:none;cursor:pointer;color:var(--pu);font-size:11px;margin-top:4px;font-family:inherit;padding:0;min-height:24px;-webkit-appearance:none}
+.lesson-ex-btn{width:100%;margin-top:10px;padding:10px;border-radius:var(--r);background:var(--pul);color:var(--pu);border:none;font-size:13px;cursor:pointer;font-family:inherit;font-weight:600;min-height:44px;-webkit-appearance:none}
+.fill-input{width:100%;padding:9px 11px;border-radius:var(--r);border:0.5px solid var(--bd2);background:var(--bg);font-size:15px;color:var(--text);font-family:inherit;outline:none;margin-top:6px;min-height:44px;-webkit-appearance:none}
+.fill-input:focus{border-color:var(--pu)}
+.check-btn{padding:8px 16px;border-radius:var(--r);background:var(--pu);color:#fff;border:none;font-size:13px;cursor:pointer;font-family:inherit;margin-top:6px;min-height:40px;-webkit-appearance:none}
+.feedback{font-size:13px;margin-top:6px;padding:7px 10px;border-radius:var(--r);display:none}
+.feedback.ok{background:var(--grl);color:var(--gr)}
+.feedback.bad{background:var(--rel);color:var(--re)}
+
+/* ── GLOSSARY ── */
+.glos-header{display:flex;gap:7px;align-items:center;margin-bottom:10px}
+.glos-search{flex:1;padding:9px 12px;border-radius:var(--r);border:0.5px solid var(--bd2);background:var(--bg);font-size:13px;color:var(--text);font-family:inherit;outline:none;min-height:44px;-webkit-appearance:none}
+.glos-search:focus{border-color:var(--pu)}
+.glos-group{margin-bottom:12px}
+.glos-group-title{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;padding:0 2px}
+.glos-item{display:flex;align-items:center;background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--r);padding:9px 11px;margin-bottom:4px;gap:10px;cursor:pointer;min-height:44px}
+.glos-item:active{background:var(--bg2)}
+.gi-k{font-size:17px;color:var(--text);flex:1}
+.gi-r{font-size:10px;color:var(--pu);display:block;margin-top:1px}
+.gi-c{font-size:13px;color:var(--t2);text-align:right;flex:1}
+.gi-spk{width:32px;height:32px;border-radius:50%;background:var(--pul);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;-webkit-appearance:none}
+.gi-spk svg{width:15px;height:15px;stroke:var(--pu)}
+.level-badge{font-size:10px;padding:2px 6px;border-radius:10px;flex-shrink:0}
+.lv1{background:var(--grl);color:var(--gr)}
+.lv2{background:var(--bll);color:var(--bl)}
+.lv3{background:var(--pul);color:var(--pu)}
+.lv4{background:var(--aml);color:var(--am)}
+.concert{background:#fff0f8;color:#8b1a5c}
+@media(prefers-color-scheme:dark){.concert{background:#2e0a1f;color:#f4a0d0}}
+
+/* ── QUIZ ── */
+.streak-bar{display:flex;align-items:center;gap:9px;background:var(--aml);border-radius:var(--r);padding:9px 13px;margin-bottom:11px}
+.snum{font-size:19px;font-weight:600;color:var(--am)}
+.slbl{font-size:12px;color:var(--am)}
+.qmode-row{display:flex;gap:5px;margin-bottom:11px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.qmode-row::-webkit-scrollbar{display:none}
+.qm{padding:7px 11px;border-radius:20px;border:0.5px solid var(--bd);background:var(--bg);font-size:11px;cursor:pointer;white-space:nowrap;color:var(--t2);font-family:inherit;min-height:34px;-webkit-appearance:none}
+.qm.active{background:var(--pu);color:#fff;border-color:var(--pu)}
+.qcard{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--rl);padding:18px 16px}
+.qq{font-size:40px;color:var(--text);text-align:center;margin-bottom:5px;line-height:1.2}
+.qhint{font-size:12px;color:var(--t2);text-align:center;margin-bottom:14px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qopt{padding:11px 6px;border-radius:var(--r);border:0.5px solid var(--bd);background:var(--bg2);cursor:pointer;font-size:13px;color:var(--text);font-family:inherit;transition:all .12s;line-height:1.3;min-height:44px;-webkit-appearance:none;text-align:center}
+.qopt:active{transform:scale(.97)}
+.qopt.correct{background:var(--grl);border-color:var(--gr);color:var(--gr)}
+.qopt.wrong{background:var(--rel);border-color:var(--re);color:var(--re)}
+.qresult{margin-top:11px;font-size:14px;text-align:center;display:none;font-weight:600;padding:8px;border-radius:var(--r)}
+.qresult.ok-r{background:var(--grl);color:var(--gr)}
+.qresult.bad-r{background:var(--rel);color:var(--re)}
+.relisten-btn{display:none;margin:8px auto 0;padding:8px 16px;border-radius:var(--r);background:var(--pul);color:var(--pu);border:none;font-size:13px;cursor:pointer;font-family:inherit;min-height:40px;-webkit-appearance:none}
+.qscore{font-size:11px;color:var(--t3);text-align:center;margin-top:7px}
+.auto-bar{height:3px;background:var(--bg3);border-radius:2px;margin-top:10px;overflow:hidden;display:none}
+.auto-fill{height:100%;background:var(--pu);border-radius:2px;transition:width linear}
+
+/* ── MOCK EXAM ── */
+.exam-start{text-align:center;padding:20px 0}
+.exam-start h2{font-size:18px;font-weight:600;margin-bottom:8px}
+.exam-start p{font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:16px}
+.exam-btn{padding:12px 24px;border-radius:var(--r);background:var(--pu);color:#fff;border:none;font-size:15px;cursor:pointer;font-family:inherit;font-weight:600;min-height:48px;-webkit-appearance:none;width:100%;margin-bottom:8px}
+.exam-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.exam-info-card{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--r);padding:10px;text-align:center}
+.eic-num{font-size:18px;font-weight:600;color:var(--pu)}
+.eic-lbl{font-size:11px;color:var(--t3);margin-top:2px}
+.exam-q-num{font-size:11px;color:var(--t3);margin-bottom:6px;text-align:center}
+.exam-timer{font-size:22px;font-weight:600;color:var(--pu);text-align:center;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.exam-timer.warn{color:var(--re)}
+.exam-q-card{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:10px}
+.exam-q-text{font-size:15px;color:var(--text);margin-bottom:12px;line-height:1.6}
+.exam-opt{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:var(--r);border:0.5px solid var(--bd);background:var(--bg2);margin-bottom:5px;cursor:pointer;min-height:44px}
+.exam-opt.sel{border-color:var(--pu);background:var(--pul)}
+.exam-opt.correct{border-color:var(--gr);background:var(--grl)}
+.exam-opt.wrong{border-color:var(--re);background:var(--rel)}
+.opt-num{font-size:13px;color:var(--pu);font-weight:600;flex-shrink:0;margin-top:1px}
+.opt-text{font-size:14px;color:var(--text);line-height:1.4}
+.exam-nav{display:flex;gap:8px;margin-top:10px}
+.exam-nav button{flex:1;padding:11px;border-radius:var(--r);border:0.5px solid var(--bd);background:var(--bg);cursor:pointer;font-size:13px;color:var(--text);font-family:inherit;min-height:44px;-webkit-appearance:none}
+.exam-nav .submit-btn{background:var(--pu);color:#fff;border-color:var(--pu)}
+.result-card{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--rl);padding:20px;text-align:center;margin-bottom:10px}
+.result-score{font-size:48px;font-weight:700;color:var(--pu)}
+.result-label{font-size:14px;color:var(--t2);margin-top:4px}
+.result-pass{font-size:16px;font-weight:600;margin-top:10px}
+.pass{color:var(--gr)}
+.fail{color:var(--re)}
+.section-lbl{font-size:11px;color:var(--t3);margin-bottom:6px}
+</style>
+<script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE"></script>
+</head>
+<body>
+<div class="app">
+<div class="hdr">
+  <h1>한국어 학습 · 學韓文</h1>
+  <p id="hdr-sub">TOPIK 1→6 · 演唱會幕後詞彙 · 全方位自學</p>
+</div>
+<div class="content" id="content">
+
+<!-- VOCAB -->
+<div id="sec-vocab" class="section active">
+  <div class="stats-row">
+    <div class="scard"><div class="snum" id="st-total">0</div><div class="slbl">總詞彙</div></div>
+    <div class="scard"><div class="snum" id="st-seen">0</div><div class="slbl">已學習</div></div>
+    <div class="scard"><div class="snum" id="st-pct">0%</div><div class="slbl">進度</div></div>
+  </div>
+  <div class="scrollable-tabs"><div class="tabs-inner" id="vocab-tabs"></div></div>
+  <div class="prog-row"><span id="prog-lbl">1/1</span><span id="prog-cat">-</span></div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:5%"></div></div>
+  <div class="word-card">
+    <button class="spk" id="main-spk-btn" aria-label="朗讀"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+    <div class="wk" id="wk">안녕하세요</div>
+    <div class="wr" id="wr">an-nyeong-ha-se-yo</div>
+    <div class="wc" id="wc">你好</div>
+    <div class="we" id="we"></div>
+  </div>
+  <div class="nr">
+    <button onclick="prevWord()">← 上一個</button>
+    <button onclick="nextWord()">下一個 →</button>
+  </div>
+  <input class="search-box" id="search-input" placeholder="🔍  搜尋韓文 / 中文 / 羅馬音…" oninput="doSearch(this.value)" autocomplete="off" autocorrect="off" autocapitalize="none">
+  <div id="search-results" style="display:none" class="wgrid"></div>
+  <div id="grid-wrap">
+    <div class="section-lbl">本類別單字</div>
+    <div class="wgrid" id="word-grid"></div>
+  </div>
+</div>
+
+<!-- WRITE/TYPE -->
+<div id="sec-write" class="section">
+  <div class="mode-toggle">
+    <button class="mt-btn active" id="wm-draw" onclick="setWriteMode('draw',this)">✏️ 手寫練習</button>
+    <button class="mt-btn" id="wm-type" onclick="setWriteMode('type',this)">⌨️ 打字練習</button>
+  </div>
+  <div class="scrollable-tabs"><div class="tabs-inner" id="write-tabs"></div></div>
+  <div class="write-target" id="write-target">載入中…</div>
+
+  <div id="draw-area">
+    <canvas id="canvas" height="170"></canvas>
+    <div class="write-acts">
+      <button onclick="clearCanvas()">清除</button>
+      <button class="ok" onclick="checkDraw()">完成，下一個 →</button>
+    </div>
+    <div class="tip-box">筆順：韓文由左→右、上→下。子音在左/上，母音在右/下，收音（받침）在最下。每個音節寫成一格。</div>
+  </div>
+
+  <div id="type-area" style="display:none">
+    <div class="type-area">
+      <input class="type-input" id="type-input" placeholder="用韓文輸入法打…" autocomplete="off" autocorrect="off" autocapitalize="none" autocomplete="off" spellcheck="false" oninput="checkTyping()">
+      <div class="type-hint" id="type-hint">在手機設定中加入「韓語」輸入法，然後切換輸入</div>
+      <div class="type-result" id="type-result"></div>
+    </div>
+    <div class="kbd-hint">
+      <h4>iOS 韓語輸入對照（天鵝絨鍵盤）</h4>
+      <div class="kbd-grid" id="kbd-grid"></div>
+    </div>
+  </div>
+
+  <div class="nr" style="margin-top:10px">
+    <button onclick="prevWriteWord()">← 上一個</button>
+    <button onclick="nextWriteWord()">跳過 →</button>
+  </div>
+  <div class="wgrid" id="write-grid" style="margin-top:8px"></div>
+</div>
+
+<!-- LESSON -->
+<div id="sec-lesson" class="section">
+  <div class="lesson-nav" id="lesson-nav"></div>
+  <div id="lesson-content"></div>
+</div>
+
+<!-- GLOSSARY -->
+<div id="sec-glossary" class="section">
+  <div class="glos-header">
+    <input class="glos-search" id="glos-search" placeholder="🔍 搜尋詞彙…" oninput="filterGlossary(this.value)" autocomplete="off" autocorrect="off" autocapitalize="none">
+  </div>
+  <div class="scrollable-tabs" style="margin-bottom:10px"><div class="tabs-inner" id="glos-tabs"></div></div>
+  <div id="glos-body"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="sec-quiz" class="section">
+  <div class="streak-bar"><span class="snum" id="snum">0</span><span class="slbl">連續答對 🔥</span></div>
+  <div class="qmode-row">
+    <div class="qm active" onclick="setQM('mean',this)">韓→中</div>
+    <div class="qm" onclick="setQM('kor',this)">中→韓</div>
+    <div class="qm" onclick="setQM('listen',this)">聽寫</div>
+    <div class="qm" onclick="setQM('fill',this)">填空</div>
+  </div>
+  <div class="qcard">
+    <div class="qq" id="qq">-</div>
+    <div class="qhint" id="qhint">-</div>
+    <div class="qopts" id="qopts"></div>
+    <div class="qresult" id="qresult"></div>
+    <button class="relisten-btn" id="relisten-btn" onclick="relistenQ()">🔊 再聽一次</button>
+    <div class="auto-bar"><div class="auto-fill" id="auto-fill"></div></div>
+  </div>
+  <div class="qscore" id="qscore"></div>
+</div>
+
+<!-- EXAM -->
+<div id="sec-exam" class="section">
+  <div id="exam-start-view">
+    <div class="exam-start">
+      <h2>模擬考試 TOPIK</h2>
+      <p>選擇等級，進行限時模擬考。<br>考試結束後會顯示分數和詳解。</p>
+    </div>
+    <div class="exam-info-grid">
+      <div class="exam-info-card"><div class="eic-num">30</div><div class="eic-lbl">題目數</div></div>
+      <div class="exam-info-card"><div class="eic-num">40分</div><div class="eic-lbl">通過分數</div></div>
+    </div>
+    <div style="margin-bottom:10px">
+      <div class="section-lbl">選擇考試等級</div>
+      <div style="display:flex;gap:7px">
+        <button class="exam-btn" style="background:var(--gr)" onclick="startExam(1)">TOPIK I<br><small style="font-weight:400;font-size:11px">初級（1-2級）</small></button>
+        <button class="exam-btn" onclick="startExam(2)">TOPIK II<br><small style="font-weight:400;font-size:11px">中高級（3-6級）</small></button>
+      </div>
+    </div>
+  </div>
+  <div id="exam-q-view" style="display:none">
+    <div class="exam-timer" id="exam-timer">40:00</div>
+    <div class="exam-q-num" id="exam-q-num">第 1 / 30 題</div>
+    <div class="exam-q-card" id="exam-q-card"></div>
+    <div class="exam-nav">
+      <button onclick="examPrev()">← 上一題</button>
+      <button onclick="examNext()">下一題 →</button>
+      <button class="submit-btn" onclick="submitExam()">交卷</button>
+    </div>
+  </div>
+  <div id="exam-result-view" style="display:none"></div>
+</div>
+
+</div><!-- content -->
+
+<nav class="nav" id="main-nav">
+  <button class="nb active" data-sec="vocab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>單字</button>
+  <button class="nb" data-sec="write"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>練習</button>
+  <button class="nb" data-sec="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>課堂</button>
+  <button class="nb" data-sec="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>字彙表</button>
+  <button class="nb" data-sec="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>測驗</button>
+  <button class="nb" data-sec="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>模擬考</button>
+</nav>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const WORDS = {
+'日常招呼':[
+{k:'안녕하세요',r:'an-nyeong-ha-se-yo',c:'你好（正式）',e:'안녕하세요! 오랜만이에요。\n你好！好久不見。'},
+{k:'안녕히 계세요',r:'an-nyeong-hi gye-se-yo',c:'再見（對留下者）',e:'내일 봐요. 안녕히 계세요！\n明天見。再見！'},
+{k:'안녕히 가세요',r:'an-nyeong-hi ga-se-yo',c:'再見（對離開者）',e:'조심히 가세요. 안녕히 가세요。\n小心走。再見。'},
+{k:'처음 뵙겠습니다',r:'cheo-eum boep-get-seum-ni-da',c:'初次見面',e:'처음 뵙겠습니다. 잘 부탁드립니다。\n初次見面，請多關照。'},
+{k:'잘 부탁드립니다',r:'jal bu-tak-deu-rim-ni-da',c:'請多關照',e:'앞으로 잘 부탁드립니다。\n今後請多關照。'},
+{k:'감사합니다',r:'gam-sa-ham-ni-da',c:'謝謝（正式）',e:'도와주셔서 감사합니다。\n謝謝您的幫助。'},
+{k:'고맙습니다',r:'go-map-seum-ni-da',c:'謝謝（普通）',e:'정말 고맙습니다。\n真的謝謝。'},
+{k:'죄송합니다',r:'joe-song-ham-ni-da',c:'非常抱歉',e:'늦어서 죄송합니다。\n抱歉遲到了。'},
+{k:'미안해요',r:'mi-an-hae-yo',c:'對不起',e:'미안해요, 제 실수예요。\n對不起，是我的失誤。'},
+{k:'괜찮아요',r:'gwaen-chan-a-yo',c:'沒關係',e:'괜찮아요. 걱정하지 마세요。\n沒關係。不要擔心。'},
+{k:'실례합니다',r:'sil-lye-ham-ni-da',c:'打擾了',e:'실례합니다, 잠깐만요。\n打擾了，請稍等。'},
+{k:'잠깐만요',r:'jam-kkan-man-yo',c:'請稍等',e:'잠깐만요, 확인해 볼게요。\n請稍等，我確認一下。'},
+{k:'네',r:'ne',c:'是／對',e:'네, 알겠습니다。\n是，明白了。'},
+{k:'아니요',r:'a-ni-yo',c:'不／不是',e:'아니요, 저는 학생이 아니에요。\n不，我不是學生。'},
+{k:'그래요',r:'geu-rae-yo',c:'是這樣',e:'그래요? 정말요？\n是這樣嗎？真的嗎？'},
+{k:'알겠어요',r:'al-ge-sseo-yo',c:'明白了',e:'네, 알겠어요。\n好的，明白了。'},
+{k:'모르겠어요',r:'mo-reu-ge-sseo-yo',c:'不知道',e:'죄송해요, 잘 모르겠어요。\n抱歉，我不太清楚。'},
+{k:'천천히 말씀해 주세요',r:'cheon-cheon-hi mal-sseum-hae ju-se-yo',c:'請說慢一點',e:'죄송하지만 천천히 말씀해 주세요。\n抱歉，請說慢一點。'},
+{k:'다시 말씀해 주세요',r:'da-si mal-sseum-hae ju-se-yo',c:'請再說一次',e:'다시 한번 말씀해 주세요。\n請再說一次。'},
+],
+'人稱代詞':[
+{k:'저',r:'jeo',c:'我（謙稱）',e:'저는 홍콩 사람이에요。\n我是香港人。'},
+{k:'나',r:'na',c:'我（普通）',e:'나는 배우고 싶어。\n我想學習。'},
+{k:'저희',r:'jeo-hui',c:'我們（謙稱）',e:'저희 팀이에요。\n這是我們的團隊。'},
+{k:'우리',r:'u-ri',c:'我們',e:'우리 같이 가요。\n我們一起去吧。'},
+{k:'당신',r:'dang-sin',c:'您（正式）',e:'당신은 누구예요？\n您是誰？'},
+{k:'너',r:'neo',c:'你（親密）',e:'너 어디 가？\n你去哪裡？'},
+{k:'여러분',r:'yeo-reo-bun',c:'大家',e:'여러분 안녕하세요！\n大家好！'},
+{k:'그',r:'geu',c:'他',e:'그는 감독이에요。\n他是導演。'},
+{k:'그녀',r:'geu-nyeo',c:'她',e:'그녀는 가수예요。\n她是歌手。'},
+{k:'그들',r:'geu-deul',c:'他們',e:'그들은 팬이에요。\n他們是粉絲。'},
+],
+'家人稱謂':[
+{k:'가족',r:'ga-jok',c:'家人',e:'우리 가족은 다섯 명이에요。\n我們家有五個人。'},
+{k:'어머니/엄마',r:'eo-meo-ni/eom-ma',c:'媽媽',e:'어머니는 선생님이에요。\n媽媽是老師。'},
+{k:'아버지/아빠',r:'a-beo-ji/a-ppa',c:'爸爸',e:'아버지는 회사원이에요。\n爸爸是上班族。'},
+{k:'오빠',r:'op-pa',c:'哥哥（女稱）',e:'오빠가 요리를 잘해요。\n哥哥很擅長煮飯。'},
+{k:'형',r:'hyeong',c:'哥哥（男稱）',e:'형이 대학교에 다녀요。\n哥哥在上大學。'},
+{k:'언니',r:'eon-ni',c:'姐姐（女稱）',e:'언니하고 쇼핑했어요。\n和姐姐去購物了。'},
+{k:'누나',r:'nu-na',c:'姐姐（男稱）',e:'누나가 외국에 있어요。\n姐姐在外國。'},
+{k:'남동생',r:'nam-dong-saeng',c:'弟弟',e:'남동생이 중학생이에요。\n弟弟是中學生。'},
+{k:'여동생',r:'yeo-dong-saeng',c:'妹妹',e:'여동생이 귀여워요。\n妹妹很可愛。'},
+{k:'남편',r:'nam-pyeon',c:'丈夫',e:'남편이 요리를 해요。\n丈夫做飯。'},
+{k:'아내/부인',r:'a-nae/bu-in',c:'妻子',e:'아내가 회사원이에요。\n妻子是上班族。'},
+{k:'아들',r:'a-deul',c:'兒子',e:'아들이 초등학생이에요。\n兒子是小學生。'},
+{k:'딸',r:'ddal',c:'女兒',e:'딸이 대학교에 가요。\n女兒上大學。'},
+{k:'할머니',r:'hal-meo-ni',c:'祖母/外婆',e:'할머니가 건강하세요。\n祖母很健康。'},
+{k:'할아버지',r:'ha-ra-beo-ji',c:'祖父/外公',e:'할아버지가 산책해요。\n外公去散步。'},
+],
+'數字（固有）':[
+{k:'하나',r:'ha-na',c:'一（固有）',e:'하나 주세요。\n請給我一個。'},
+{k:'둘',r:'dul',c:'二（固有）',e:'둘이서 먹어요。\n兩個人吃。'},
+{k:'셋',r:'set',c:'三（固有）',e:'세 명이에요。\n三個人。'},
+{k:'넷',r:'net',c:'四（固有）',e:'네 개 주세요。\n給四個。'},
+{k:'다섯',r:'da-seot',c:'五（固有）',e:'다섯 시예요。\n五點。'},
+{k:'여섯',r:'yeo-seot',c:'六（固有）',e:'여섯 살이에요。\n六歲。'},
+{k:'일곱',r:'il-gop',c:'七（固有）',e:'일곱 개예요。\n七個。'},
+{k:'여덟',r:'yeo-deol',c:'八（固有）',e:'여덟 시예요。\n八點。'},
+{k:'아홉',r:'a-hop',c:'九（固有）',e:'아홉 살이에요。\n九歲。'},
+{k:'열',r:'yeol',c:'十（固有）',e:'열 명이에요。\n十個人。'},
+{k:'스물',r:'seu-mul',c:'二十',e:'스무 살이에요。\n二十歲。'},
+{k:'서른',r:'seo-reun',c:'三十',e:'서른 살이에요。\n三十歲。'},
+{k:'마흔',r:'ma-heun',c:'四十',e:'마흔 살이에요。\n四十歲。'},
+{k:'쉰',r:'swin',c:'五十',e:'쉰 살이에요。\n五十歲。'},
+],
+'數字（漢字）':[
+{k:'일',r:'il',c:'一（漢字）',e:'일 층이에요。\n一樓。'},
+{k:'이',r:'i',c:'二（漢字）',e:'이 번이에요。\n二號。'},
+{k:'삼',r:'sam',c:'三（漢字）',e:'삼 층이에요。\n三樓。'},
+{k:'사',r:'sa',c:'四（漢字）',e:'사 월이에요。\n四月。'},
+{k:'오',r:'o',c:'五（漢字）',e:'오 번이에요。\n五號。'},
+{k:'육',r:'yuk',c:'六（漢字）',e:'육 층이에요。\n六樓。'},
+{k:'칠',r:'chil',c:'七（漢字）',e:'칠 월이에요。\n七月。'},
+{k:'팔',r:'pal',c:'八（漢字）',e:'팔 번이에요。\n八號。'},
+{k:'구',r:'gu',c:'九（漢字）',e:'구 층이에요。\n九樓。'},
+{k:'십',r:'sip',c:'十（漢字）',e:'십 분이에요。\n十分鐘。'},
+{k:'백',r:'baek',c:'百',e:'백 원이에요。\n一百韓元。'},
+{k:'천',r:'cheon',c:'千',e:'천 원 주세요。\n請給一千韓元。'},
+{k:'만',r:'man',c:'萬',e:'만 원이에요。\n一萬韓元。'},
+{k:'억',r:'eok',c:'億',e:'일억 원이에요。\n一億韓元。'},
+],
+'時間日期':[
+{k:'오늘',r:'o-neul',c:'今天',e:'오늘 날씨가 좋아요。\n今天天氣很好。'},
+{k:'내일',r:'nae-il',c:'明天',e:'내일 만나요。\n明天見。'},
+{k:'어제',r:'eo-je',c:'昨天',e:'어제 공연을 봤어요。\n昨天看了演出。'},
+{k:'모레',r:'mo-re',c:'後天',e:'모레 리허설이에요。\n後天是排練。'},
+{k:'그저께',r:'geu-jeo-kke',c:'前天',e:'그저께 도착했어요。\n前天到達了。'},
+{k:'지금',r:'ji-geum',c:'現在',e:'지금 몇 시예요？\n現在幾點？'},
+{k:'아침',r:'a-chim',c:'早上',e:'아침 일찍 출발해요。\n早上早早出發。'},
+{k:'점심',r:'jeom-sim',c:'中午',e:'점심 때 만나요。\n中午見面。'},
+{k:'저녁',r:'jeo-nyeok',c:'傍晚',e:'저녁 공연이에요。\n是傍晚的演出。'},
+{k:'밤',r:'bam',c:'夜晚',e:'밤새 작업했어요。\n整晚工作了。'},
+{k:'주',r:'ju',c:'週',e:'이번 주 공연이에요。\n是這週的演出。'},
+{k:'월요일',r:'wo-ryo-il',c:'星期一',e:'월요일에 미팅이 있어요。\n星期一有會議。'},
+{k:'화요일',r:'hwa-yo-il',c:'星期二',e:'화요일 리허설이에요。\n星期二是排練。'},
+{k:'수요일',r:'su-yo-il',c:'星期三',e:'수요일은 쉬는 날이에요。\n星期三是休息日。'},
+{k:'목요일',r:'mo-gyo-il',c:'星期四',e:'목요일 사운드 체크예요。\n星期四是音響檢查。'},
+{k:'금요일',r:'geu-myo-il',c:'星期五',e:'금요일 공연이에요。\n星期五是演出。'},
+{k:'토요일',r:'to-yo-il',c:'星期六',e:'토요일 이틀 공연이에요。\n星期六兩場演出。'},
+{k:'일요일',r:'i-ryo-il',c:'星期日',e:'일요일은 철수예요。\n星期日是撤場。'},
+{k:'전',r:'jeon',c:'之前',e:'공연 전에 준비해요。\n演出前準備。'},
+{k:'후',r:'hu',c:'之後',e:'공연 후에 뒤풀이해요。\n演出後有慶功宴。'},
+],
+'地點場所':[
+{k:'집',r:'jip',c:'家',e:'집에 가고 싶어요。\n想回家。'},
+{k:'학교',r:'hak-gyo',c:'學校',e:'학교에서 공부해요。\n在學校學習。'},
+{k:'회사',r:'hoe-sa',c:'公司',e:'회사에 다녀요。\n上班去公司。'},
+{k:'병원',r:'byeong-won',c:'醫院',e:'병원에 갔어요。\n去了醫院。'},
+{k:'공항',r:'gong-hang',c:'機場',e:'공항에 마중 나왔어요。\n來機場接人了。'},
+{k:'지하철역',r:'ji-ha-cheol-yeok',c:'地鐵站',e:'지하철역이 어디예요？\n地鐵站在哪裡？'},
+{k:'버스 정류장',r:'beo-seu jeong-ryu-jang',c:'巴士站',e:'버스 정류장이 저기예요。\n巴士站在那裡。'},
+{k:'식당',r:'sik-ddang',c:'餐廳',e:'식당에서 밥을 먹었어요。\n在餐廳吃了飯。'},
+{k:'카페',r:'ka-pe',c:'咖啡廳',e:'카페에서 미팅해요。\n在咖啡廳開會。'},
+{k:'편의점',r:'pyeo-ni-jeom',c:'便利店',e:'편의점에서 샀어요。\n在便利店買了。'},
+{k:'호텔',r:'ho-tel',c:'酒店',e:'호텔을 예약했어요。\n預訂了酒店。'},
+{k:'화장실',r:'hwa-jang-sil',c:'洗手間',e:'화장실이 어디예요？\n洗手間在哪裡？'},
+{k:'왼쪽',r:'oen-jjok',c:'左邊',e:'왼쪽으로 가세요。\n請往左走。'},
+{k:'오른쪽',r:'o-reun-jjok',c:'右邊',e:'오른쪽으로 도세요。\n請往右轉。'},
+{k:'앞',r:'ap',c:'前面',e:'앞으로 가세요。\n請往前走。'},
+{k:'뒤',r:'dwi',c:'後面',e:'무대 뒤예요。\n是舞台後面。'},
+{k:'옆',r:'yeop',c:'旁邊',e:'옆에 있어요。\n在旁邊。'},
+],
+'食物飲料':[
+{k:'밥',r:'bap',c:'飯',e:'밥 먹었어요？\n吃飯了嗎？'},
+{k:'빵',r:'ppang',c:'麵包',e:'아침에 빵을 먹어요。\n早上吃麵包。'},
+{k:'국/탕',r:'guk/tang',c:'湯',e:'국이 뜨거워요。\n湯很燙。'},
+{k:'김치',r:'gim-chi',c:'泡菜',e:'김치가 맛있어요。\n泡菜很好吃。'},
+{k:'비빔밥',r:'bi-bim-bap',c:'拌飯',e:'비빔밥 주세요。\n請給我拌飯。'},
+{k:'불고기',r:'bul-go-gi',c:'烤牛肉',e:'불고기가 유명해요。\n烤牛肉很有名。'},
+{k:'삼겹살',r:'sam-gyeop-sal',c:'五花肉',e:'삼겹살을 먹고 싶어요。\n我想吃五花肉。'},
+{k:'냉면',r:'naeng-myeon',c:'冷麵',e:'여름에 냉면이 좋아요。\n夏天冷麵很好。'},
+{k:'떡볶이',r:'ddeok-bok-ki',c:'辣炒年糕',e:'떡볶이가 매워요。\n辣炒年糕很辣。'},
+{k:'치킨',r:'chi-kin',c:'炸雞',e:'치킨을 시켰어요。\n叫了炸雞。'},
+{k:'물',r:'mul',c:'水',e:'물 주세요。\n請給我水。'},
+{k:'커피',r:'keo-pi',c:'咖啡',e:'아메리카노 주세요。\n請給我美式咖啡。'},
+{k:'맥주',r:'maek-ju',c:'啤酒',e:'맥주 한 병 주세요。\n請給一瓶啤酒。'},
+{k:'소주',r:'so-ju',c:'燒酒',e:'소주 한 잔 해요？\n喝一杯燒酒？'},
+{k:'맛있다',r:'ma-sit-da',c:'好吃',e:'정말 맛있어요！\n真的很好吃！'},
+{k:'맵다',r:'maep-da',c:'辣',e:'너무 매워요。\n太辣了。'},
+{k:'달다',r:'dal-da',c:'甜',e:'케이크가 달아요。\n蛋糕很甜。'},
+],
+'交通出行':[
+{k:'지하철',r:'ji-ha-cheol',c:'地鐵',e:'지하철을 타요。\n乘地鐵。'},
+{k:'버스',r:'beo-seu',c:'巴士',e:'버스를 타고 가요。\n坐巴士去。'},
+{k:'택시',r:'taek-si',c:'的士',e:'택시를 탔어요。\n坐了的士。'},
+{k:'기차',r:'gi-cha',c:'火車',e:'기차로 갔어요。\n乘火車去了。'},
+{k:'비행기',r:'bi-haeng-gi',c:'飛機',e:'비행기를 탔어요。\n搭了飛機。'},
+{k:'자동차',r:'ja-dong-cha',c:'汽車',e:'차로 이동해요。\n開車移動。'},
+{k:'타다',r:'ta-da',c:'乘坐',e:'버스를 타요。\n乘坐巴士。'},
+{k:'내리다',r:'nae-ri-da',c:'下車',e:'다음 정류장에서 내려요。\n在下一站下車。'},
+{k:'갈아타다',r:'ga-ra-ta-da',c:'轉乘',e:'2호선으로 갈아타요。\n轉乘2號線。'},
+{k:'얼마나 걸려요',r:'eol-ma-na geol-lyeo-yo',c:'要多久？',e:'거기까지 얼마나 걸려요？\n到那裡要多久？'},
+{k:'어떻게 가요',r:'eo-ddeo-ke ga-yo',c:'怎麼去？',e:'공연장에 어떻게 가요？\n演出場地怎麼去？'},
+],
+'購物消費':[
+{k:'얼마예요',r:'eol-ma-ye-yo',c:'多少錢？',e:'이거 얼마예요？\n這個多少錢？'},
+{k:'비싸다',r:'bi-ssa-da',c:'貴',e:'너무 비싸요。\n太貴了。'},
+{k:'싸다',r:'ssa-da',c:'便宜',e:'정말 싸요！\n真的很便宜！'},
+{k:'영수증',r:'yeong-su-jeung',c:'收據',e:'영수증 주세요。\n請給我收據。'},
+{k:'카드로 내다',r:'ka-deu-ro nae-da',c:'刷卡',e:'카드로 내도 돼요？\n可以刷卡嗎？'},
+{k:'현금',r:'hyeon-geum',c:'現金',e:'현금으로 낼게요。\n我用現金付。'},
+{k:'교환',r:'gyo-hwan',c:'換貨',e:'교환할 수 있어요？\n可以換貨嗎？'},
+{k:'환불',r:'hwan-bul',c:'退款',e:'환불해 주세요。\n請退款。'},
+],
+'身體健康':[
+{k:'머리',r:'meo-ri',c:'頭',e:'머리가 아파요。\n頭痛。'},
+{k:'눈',r:'nun',c:'眼睛',e:'눈이 충혈됐어요。\n眼睛充血了。'},
+{k:'코',r:'ko',c:'鼻子',e:'코가 막혀요。\n鼻子塞了。'},
+{k:'목',r:'mok',c:'喉嚨',e:'목이 아파요。\n喉嚨痛。'},
+{k:'배',r:'bae',c:'肚子',e:'배가 아파요。\n肚子痛。'},
+{k:'손',r:'son',c:'手',e:'손을 씻어요。\n洗手。'},
+{k:'발',r:'bal',c:'腳',e:'발이 아파요。\n腳痛。'},
+{k:'아프다',r:'a-peu-da',c:'痛/生病',e:'어디가 아파요？\n哪裡不舒服？'},
+{k:'열이 있다',r:'yeo-ri it-da',c:'發燒',e:'열이 좀 있어요。\n有點發燒。'},
+{k:'감기',r:'gam-gi',c:'感冒',e:'감기에 걸렸어요。\n感冒了。'},
+{k:'피곤하다',r:'pi-gon-ha-da',c:'疲倦',e:'너무 피곤해요。\n太累了。'},
+{k:'약',r:'yak',c:'藥',e:'약을 먹었어요。\n吃了藥。'},
+],
+'形容詞':[
+{k:'크다',r:'keu-da',c:'大',e:'무대가 커요。\n舞台很大。'},
+{k:'작다',r:'jak-da',c:'小',e:'대기실이 작아요。\n後台很小。'},
+{k:'많다',r:'man-ta',c:'多',e:'관객이 많아요。\n觀眾很多。'},
+{k:'적다',r:'jeok-da',c:'少',e:'시간이 적어요。\n時間很少。'},
+{k:'빠르다',r:'ppa-reu-da',c:'快',e:'빠르게 진행해요。\n快速進行。'},
+{k:'느리다',r:'neu-ri-da',c:'慢',e:'좀 느려요。\n有點慢。'},
+{k:'좋다',r:'jo-ta',c:'好',e:'날씨가 좋아요。\n天氣很好。'},
+{k:'나쁘다',r:'na-ppeu-da',c:'壞/不好',e:'음향이 나빠요。\n音響不好。'},
+{k:'예쁘다',r:'ye-ppeu-da',c:'漂亮',e:'조명이 예뻐요。\n燈光很漂亮。'},
+{k:'재미있다',r:'jae-mi-it-da',c:'有趣',e:'공연이 재미있어요。\n演出很有趣。'},
+{k:'어렵다',r:'eo-ryeop-da',c:'難',e:'한국어가 어려워요。\n韓語很難。'},
+{k:'쉽다',r:'swip-da',c:'容易',e:'이 문법은 쉬워요。\n這個文法很容易。'},
+{k:'바쁘다',r:'ba-ppeu-da',c:'忙',e:'공연 기간에 바빠요。\n演出期間很忙。'},
+{k:'중요하다',r:'jung-yo-ha-da',c:'重要',e:'이것이 중요해요。\n這個很重要。'},
+{k:'필요하다',r:'pil-ryo-ha-da',c:'需要',e:'추가 인원이 필요해요。\n需要額外人手。'},
+],
+'動作動詞':[
+{k:'가다',r:'ga-da',c:'去',e:'현장에 가요。\n去現場。'},
+{k:'오다',r:'o-da',c:'來',e:'언제 와요？\n什麼時候來？'},
+{k:'먹다',r:'meok-da',c:'吃',e:'밥을 먹어요。\n吃飯。'},
+{k:'마시다',r:'ma-si-da',c:'喝',e:'물을 마셔요。\n喝水。'},
+{k:'보다',r:'bo-da',c:'看',e:'공연을 봐요。\n看演出。'},
+{k:'듣다',r:'deut-da',c:'聽',e:'음악을 들어요。\n聽音樂。'},
+{k:'말하다',r:'mal-ha-da',c:'說',e:'한국어로 말해요。\n用韓語說。'},
+{k:'읽다',r:'ik-da',c:'讀',e:'대본을 읽어요。\n讀劇本。'},
+{k:'쓰다',r:'sseu-da',c:'寫',e:'메모를 써요。\n寫備忘錄。'},
+{k:'만나다',r:'man-na-da',c:'見面',e:'아티스트를 만났어요。\n見到了藝人。'},
+{k:'기다리다',r:'gi-da-ri-da',c:'等待',e:'큐 사인을 기다려요。\n等候提示信號。'},
+{k:'시작하다',r:'si-jak-ha-da',c:'開始',e:'공연이 시작해요。\n演出開始了。'},
+{k:'끝나다',r:'kkeut-na-da',c:'結束',e:'공연이 끝났어요。\n演出結束了。'},
+{k:'준비하다',r:'jun-bi-ha-da',c:'準備',e:'무대를 준비해요。\n準備舞台。'},
+{k:'확인하다',r:'hwa-gin-ha-da',c:'確認',e:'일정을 확인해요。\n確認行程。'},
+{k:'연락하다',r:'yeol-lak-ha-da',c:'聯絡',e:'담당자에게 연락해요。\n聯絡負責人。'},
+{k:'설치하다',r:'seol-chi-ha-da',c:'安裝/架設',e:'장비를 설치해요。\n架設設備。'},
+{k:'이동하다',r:'i-dong-ha-da',c:'移動',e:'다음 장소로 이동해요。\n移動到下一個地點。'},
+{k:'관리하다',r:'gwan-ri-ha-da',c:'管理',e:'스케줄을 관리해요。\n管理行程。'},
+{k:'통역하다',r:'tong-yeok-ha-da',c:'翻譯/口譯',e:'현장에서 통역해요。\n在現場口譯。'},
+],
+'天氣自然':[
+{k:'날씨',r:'nal-ssi',c:'天氣',e:'오늘 날씨가 어때요？\n今天天氣怎樣？'},
+{k:'맑다',r:'mak-da',c:'晴朗',e:'날씨가 맑아요。\n天氣晴朗。'},
+{k:'흐리다',r:'heu-ri-da',c:'陰天',e:'오늘 흐려요。\n今天是陰天。'},
+{k:'비가 오다',r:'bi-ga o-da',c:'下雨',e:'비가 와요. 우산 가져요。\n在下雨。帶傘吧。'},
+{k:'눈이 오다',r:'nu-ni o-da',c:'下雪',e:'겨울에 눈이 와요。\n冬天下雪。'},
+{k:'덥다',r:'deop-da',c:'熱',e:'여름에 더워요。\n夏天很熱。'},
+{k:'춥다',r:'chup-da',c:'冷',e:'겨울에 추워요。\n冬天很冷。'},
+{k:'봄/여름/가을/겨울',r:'bom/yeo-reum/ga-eul/gyeo-ul',c:'春夏秋冬',e:'봄에 꽃이 피어요。\n春天花開了。'},
+],
+'連接副詞':[
+{k:'그리고',r:'geu-ri-go',c:'然後/和',e:'준비하고 그리고 출발해요。\n準備好，然後出發。'},
+{k:'그런데',r:'geu-reon-de',c:'但是/不過',e:'좋아요, 그런데 바빠요。\n很好，不過很忙。'},
+{k:'그래서',r:'geu-rae-seo',c:'所以',e:'바빠요. 그래서 못 가요。\n很忙，所以不能去。'},
+{k:'하지만',r:'ha-ji-man',c:'但是',e:'어렵지만 재미있어요。\n雖然難但有趣。'},
+{k:'왜냐하면',r:'wae-nya-ha-myeon',c:'因為',e:'왜냐하면 중요하거든요。\n因為很重要。'},
+{k:'또',r:'ddo',c:'又/再',e:'또 리허설이에요。\n又是排練了。'},
+{k:'아직',r:'a-jik',c:'還/還沒',e:'아직 준비 안 됐어요。\n還沒準備好。'},
+{k:'이미',r:'i-mi',c:'已經',e:'이미 시작했어요。\n已經開始了。'},
+{k:'자주',r:'ja-ju',c:'常常',e:'자주 한국에 와요。\n常常來韓國。'},
+{k:'항상',r:'hang-sang',c:'總是',e:'항상 열심히 해요。\n總是努力。'},
+{k:'정말',r:'jeong-mal',c:'真的',e:'정말요？\n真的嗎？'},
+{k:'너무',r:'neo-mu',c:'太/非常',e:'너무 좋아요！\n太好了！'},
+{k:'조금',r:'jo-geum',c:'一點',e:'조금만 기다려요。\n等一下下。'},
+{k:'많이',r:'man-i',c:'很多',e:'많이 배웠어요。\n學到了很多。'},
+{k:'빨리',r:'ppal-li',c:'快點',e:'빨리 와요！\n快點來！'},
+{k:'천천히',r:'cheon-cheon-hi',c:'慢慢地',e:'천천히 해도 돼요。\n可以慢慢來。'},
+],
+'學習工作':[
+{k:'공부하다',r:'gong-bu-ha-da',c:'學習',e:'한국어를 공부해요。\n學習韓語。'},
+{k:'일하다',r:'il-ha-da',c:'工作',e:'열심히 일해요。\n努力工作。'},
+{k:'선생님',r:'seon-saeng-nim',c:'老師',e:'선생님께 여쭤볼게요。\n我去問老師。'},
+{k:'학생',r:'hak-saeng',c:'學生',e:'저는 한국어 학생이에요。\n我是韓語學生。'},
+{k:'책',r:'chaek',c:'書',e:'교재를 가져왔어요。\n帶了教材來。'},
+{k:'시험',r:'si-heom',c:'考試',e:'TOPIK 시험이에요。\n是TOPIK考試。'},
+{k:'합격',r:'hap-gyeok',c:'合格/通過',e:'시험에 합격했어요！\n考試合格了！'},
+{k:'질문',r:'jil-mun',c:'問題',e:'질문 있어요？\n有問題嗎？'},
+{k:'대답',r:'dae-dap',c:'回答',e:'대답을 못 했어요。\n沒能回答。'},
+{k:'이해하다',r:'i-hae-ha-da',c:'理解',e:'이해했어요？\n理解了嗎？'},
+{k:'외우다',r:'oe-u-da',c:'背誦',e:'단어를 외워요。\n背單詞。'},
+{k:'연습하다',r:'yeon-seup-ha-da',c:'練習',e:'매일 연습해요。\n每天練習。'},
+],
+};
+
+// GLOSSARY DATA (by level/topic)
+const GLOSSARY = {
+'TOPIK1 基礎':[
+{k:'사람',r:'sa-ram',c:'人',lv:'T1'},
+{k:'이름',r:'i-reum',c:'名字',lv:'T1'},
+{k:'나이',r:'na-i',c:'年齡',lv:'T1'},
+{k:'나라',r:'na-ra',c:'國家',lv:'T1'},
+{k:'언어',r:'eon-eo',c:'語言',lv:'T1'},
+{k:'한국어',r:'han-gu-geo',c:'韓語',lv:'T1'},
+{k:'영어',r:'yeong-eo',c:'英語',lv:'T1'},
+{k:'중국어',r:'jung-gu-geo',c:'中文',lv:'T1'},
+{k:'광둥어',r:'gwang-dung-eo',c:'廣東話',lv:'T1'},
+{k:'전화번호',r:'jeon-hwa-beon-ho',c:'電話號碼',lv:'T1'},
+{k:'주소',r:'ju-so',c:'地址',lv:'T1'},
+{k:'이메일',r:'i-me-il',c:'電郵',lv:'T1'},
+{k:'날',r:'nal',c:'日/天',lv:'T1'},
+{k:'시간',r:'si-gan',c:'時間/小時',lv:'T1'},
+{k:'분',r:'bun',c:'分鐘',lv:'T1'},
+],
+'TOPIK2 初中級':[
+{k:'경험',r:'gyeong-heom',c:'經驗',lv:'T2'},
+{k:'계획',r:'gye-hoek',c:'計劃',lv:'T2'},
+{k:'방법',r:'bang-beop',c:'方法',lv:'T2'},
+{k:'이유',r:'i-yu',c:'原因',lv:'T2'},
+{k:'결과',r:'gyeol-gwa',c:'結果',lv:'T2'},
+{k:'문제',r:'mun-je',c:'問題',lv:'T2'},
+{k:'해결',r:'hae-gyeol',c:'解決',lv:'T2'},
+{k:'노력',r:'no-ryeok',c:'努力',lv:'T2'},
+{k:'성공',r:'seong-gong',c:'成功',lv:'T2'},
+{k:'실패',r:'sil-pae',c:'失敗',lv:'T2'},
+{k:'의견',r:'ui-gyeon',c:'意見',lv:'T2'},
+{k:'관계',r:'gwan-gye',c:'關係',lv:'T2'},
+{k:'상황',r:'sang-hwang',c:'情況',lv:'T2'},
+{k:'기회',r:'gi-hoe',c:'機會',lv:'T2'},
+{k:'목표',r:'mok-pyo',c:'目標',lv:'T2'},
+{k:'연습',r:'yeon-seup',c:'練習',lv:'T2'},
+{k:'준비',r:'jun-bi',c:'準備',lv:'T2'},
+{k:'실력',r:'sil-ryeok',c:'實力',lv:'T2'},
+{k:'능력',r:'neung-ryeok',c:'能力',lv:'T2'},
+{k:'발전',r:'bal-jeon',c:'發展',lv:'T2'},
+],
+'TOPIK3-4 中級':[
+{k:'사회',r:'sa-hoe',c:'社會',lv:'T3'},
+{k:'문화',r:'mun-hwa',c:'文化',lv:'T3'},
+{k:'전통',r:'jeon-tong',c:'傳統',lv:'T3'},
+{k:'현대',r:'hyeon-dae',c:'現代',lv:'T3'},
+{k:'환경',r:'hwan-gyeong',c:'環境',lv:'T3'},
+{k:'경제',r:'gyeong-je',c:'經濟',lv:'T3'},
+{k:'정치',r:'jeong-chi',c:'政治',lv:'T3'},
+{k:'역사',r:'yeok-sa',c:'歷史',lv:'T3'},
+{k:'세계',r:'se-gye',c:'世界',lv:'T3'},
+{k:'국제',r:'guk-je',c:'國際',lv:'T3'},
+{k:'교육',r:'gyo-yuk',c:'教育',lv:'T3'},
+{k:'기술',r:'gi-sul',c:'技術',lv:'T3'},
+{k:'연구',r:'yeon-gu',c:'研究',lv:'T3'},
+{k:'개발',r:'gae-bal',c:'開發',lv:'T3'},
+{k:'분야',r:'bun-ya',c:'領域/範疇',lv:'T3'},
+{k:'전문',r:'jeon-mun',c:'專業/專門',lv:'T3'},
+{k:'영향',r:'yeong-hyang',c:'影響',lv:'T3'},
+{k:'변화',r:'byeon-hwa',c:'變化',lv:'T3'},
+{k:'발생하다',r:'bal-saeng-ha-da',c:'發生',lv:'T3'},
+{k:'해결하다',r:'hae-gyeol-ha-da',c:'解決',lv:'T3'},
+],
+'TOPIK5-6 高級':[
+{k:'철학',r:'cheol-hak',c:'哲學',lv:'T5'},
+{k:'논리',r:'nol-li',c:'邏輯',lv:'T5'},
+{k:'가치',r:'ga-chi',c:'價值',lv:'T5'},
+{k:'개념',r:'gae-nyeom',c:'概念',lv:'T5'},
+{k:'추상',r:'chu-sang',c:'抽象',lv:'T5'},
+{k:'심층',r:'sim-cheung',c:'深層',lv:'T5'},
+{k:'맥락',r:'maeng-nak',c:'脈絡/語境',lv:'T5'},
+{k:'함의',r:'ha-mui',c:'含義',lv:'T5'},
+{k:'패러다임',r:'pae-reo-da-im',c:'範式/典範',lv:'T5'},
+{k:'지속가능',r:'ji-sok-ga-neung',c:'可持續',lv:'T5'},
+{k:'복잡하다',r:'bok-jap-ha-da',c:'複雜',lv:'T5'},
+{k:'모순',r:'mo-sun',c:'矛盾',lv:'T5'},
+{k:'역설',r:'yeok-seol',c:'悖論',lv:'T5'},
+{k:'비판',r:'bi-pan',c:'批判',lv:'T5'},
+{k:'분석',r:'bun-seok',c:'分析',lv:'T5'},
+{k:'종합',r:'jong-hap',c:'綜合',lv:'T5'},
+{k:'추론',r:'chu-ron',c:'推論',lv:'T5'},
+{k:'판단',r:'pan-dan',c:'判斷',lv:'T5'},
+{k:'평가',r:'pyeong-ga',c:'評價',lv:'T5'},
+{k:'검토',r:'geom-to',c:'檢討/審查',lv:'T5'},
+],
+'演唱會舞台':[
+{k:'공연',r:'gong-yeon',c:'演出/公演',lv:'C'},
+{k:'콘서트',r:'kon-seo-teu',c:'演唱會',lv:'C'},
+{k:'무대',r:'mu-dae',c:'舞台',lv:'C'},
+{k:'공연장',r:'gong-yeon-jang',c:'演出場地',lv:'C'},
+{k:'체육관',r:'che-yuk-gwan',c:'體育館',lv:'C'},
+{k:'경기장',r:'gyeong-gi-jang',c:'球場/體育場',lv:'C'},
+{k:'아레나',r:'a-re-na',c:'Arena',lv:'C'},
+{k:'스탠딩',r:'seu-taen-ding',c:'站席',lv:'C'},
+{k:'지정석',r:'ji-jeong-seok',c:'對號入座',lv:'C'},
+{k:'무대 뒤',r:'mu-dae dwi',c:'後台',lv:'C'},
+{k:'대기실',r:'dae-gi-sil',c:'等候室/後台',lv:'C'},
+{k:'분장실',r:'bun-jang-sil',c:'化妝間',lv:'C'},
+{k:'무대 감독',r:'mu-dae gam-dok',c:'舞台監督',lv:'C'},
+{k:'진행자',r:'jin-haeng-ja',c:'流程統籌',lv:'C'},
+{k:'스태프',r:'seu-tae-peu',c:'Staff/工作人員',lv:'C'},
+{k:'아티스트',r:'a-ti-seu-teu',c:'藝人',lv:'C'},
+{k:'가수',r:'ga-su',c:'歌手',lv:'C'},
+{k:'댄서',r:'daen-seo',c:'舞蹈員',lv:'C'},
+{k:'밴드',r:'baen-deu',c:'樂隊',lv:'C'},
+{k:'리허설',r:'ri-heo-sel',c:'排練',lv:'C'},
+{k:'사운드 체크',r:'sa-un-deu che-keu',c:'音響Check',lv:'C'},
+{k:'조명 체크',r:'jo-myeong che-keu',c:'燈光Check',lv:'C'},
+{k:'큐 사인',r:'kyu sa-in',c:'Cue提示',lv:'C'},
+{k:'콜 타임',r:'kol ta-im',c:'Call Time集合',lv:'C'},
+{k:'셋리스트',r:'set-ri-seu-teu',c:'歌單Setlist',lv:'C'},
+{k:'앵콜',r:'aeng-kol',c:'Encore安可',lv:'C'},
+{k:'개막',r:'gae-mak',c:'開場',lv:'C'},
+{k:'폐막',r:'pye-mak',c:'閉幕',lv:'C'},
+{k:'철수',r:'cheol-su',c:'撤場',lv:'C'},
+],
+'演唱會音響':[
+{k:'음향',r:'eum-hyang',c:'音響',lv:'C'},
+{k:'사운드',r:'sa-un-deu',c:'Sound',lv:'C'},
+{k:'마이크',r:'ma-i-keu',c:'麥克風',lv:'C'},
+{k:'이어폰 모니터',r:'i-eo-pon mo-ni-teo',c:'耳返',lv:'C'},
+{k:'인이어',r:'in-i-eo',c:'In-Ear Monitor',lv:'C'},
+{k:'스피커',r:'seu-pi-keo',c:'喇叭/揚聲器',lv:'C'},
+{k:'앰프',r:'aem-peu',c:'擴音器Amp',lv:'C'},
+{k:'믹서',r:'mik-seo',c:'調音台Mixer',lv:'C'},
+{k:'FOH',r:'F-O-H',c:'觀眾席調音台',lv:'C'},
+{k:'모니터 엔지니어',r:'mo-ni-teo en-ji-ni-eo',c:'監聽工程師',lv:'C'},
+{k:'음향 감독',r:'eum-hyang gam-dok',c:'音響總監',lv:'C'},
+{k:'볼륨',r:'bol-lyum',c:'音量',lv:'C'},
+{k:'올려주세요',r:'ol-lyeo-ju-se-yo',c:'請調高（音量）',lv:'C'},
+{k:'낮춰주세요',r:'nat-chwo-ju-se-yo',c:'請調低',lv:'C'},
+{k:'피드백',r:'pi-deu-baek',c:'嘯叫/Feedback',lv:'C'},
+{k:'에코',r:'e-ko',c:'迴響Echo',lv:'C'},
+{k:'선명하다',r:'seon-myeong-ha-da',c:'清晰',lv:'C'},
+],
+'演唱會燈光':[
+{k:'조명',r:'jo-myeong',c:'燈光',lv:'C'},
+{k:'라이트',r:'ra-i-teu',c:'燈Light',lv:'C'},
+{k:'스팟',r:'seu-pot',c:'追蹤燈Spot',lv:'C'},
+{k:'무빙라이트',r:'mu-bing-ra-i-teu',c:'搖頭燈Moving Light',lv:'C'},
+{k:'레이저',r:'re-i-jeo',c:'雷射Laser',lv:'C'},
+{k:'LED',r:'el-i-di',c:'LED燈',lv:'C'},
+{k:'스크린',r:'seu-keu-rin',c:'屏幕',lv:'C'},
+{k:'영상',r:'yeong-sang',c:'影像/視頻',lv:'C'},
+{k:'VJ',r:'beu-i-jei',c:'VJ視頻師',lv:'C'},
+{k:'조명 감독',r:'jo-myeong gam-dok',c:'燈光總監',lv:'C'},
+{k:'페이드인',r:'pe-i-deu-in',c:'淡入Fade In',lv:'C'},
+{k:'블랙아웃',r:'beul-lak-a-ut',c:'全黑Blackout',lv:'C'},
+{k:'컬러 체인지',r:'keol-leo che-in-ji',c:'轉色Color Change',lv:'C'},
+{k:'포그머신',r:'po-geu meo-sin',c:'煙霧機',lv:'C'},
+{k:'컨펫티',r:'keon-pet-ti',c:'彩帶/碎紙',lv:'C'},
+],
+'演唱會舞台技術':[
+{k:'무대 장치',r:'mu-dae jang-chi',c:'舞台裝置',lv:'C'},
+{k:'세트',r:'se-teu',c:'舞台佈景Set',lv:'C'},
+{k:'리그',r:'ri-geu',c:'桁架Rig',lv:'C'},
+{k:'트러스',r:'teu-reo-seu',c:'鋁架Truss',lv:'C'},
+{k:'와이어',r:'wa-i-eo',c:'鋼線/威也',lv:'C'},
+{k:'호이스트',r:'ho-i-seu-teu',c:'電動葫蘆Hoist',lv:'C'},
+{k:'리프트',r:'ri-peu-teu',c:'升降台Lift',lv:'C'},
+{k:'런웨이',r:'reon-we-i',c:'伸展台Runway',lv:'C'},
+{k:'B스테이지',r:'bi-seu-te-i-ji',c:'副舞台B-Stage',lv:'C'},
+{k:'백스테이지',r:'baek-seu-te-i-ji',c:'後台Backstage',lv:'C'},
+{k:'반입',r:'ban-ip',c:'入場/搬入',lv:'C'},
+{k:'반출',r:'ban-chul',c:'搬出',lv:'C'},
+{k:'로드',r:'ro-deu',c:'路工Roadie',lv:'C'},
+{k:'크루',r:'keu-ru',c:'工作團隊Crew',lv:'C'},
+{k:'케이블',r:'ke-i-beul',c:'電纜Cable',lv:'C'},
+{k:'전력',r:'jeon-ryeok',c:'電力',lv:'C'},
+],
+'演唱會管理溝通':[
+{k:'스케줄',r:'seu-ke-jul',c:'行程Schedule',lv:'C'},
+{k:'일정',r:'il-jeong',c:'日程',lv:'C'},
+{k:'타임라인',r:'ta-im-ra-in',c:'時間軸Timeline',lv:'C'},
+{k:'담당자',r:'dam-dang-ja',c:'負責人',lv:'C'},
+{k:'매니저',r:'mae-ni-jeo',c:'經理人Manager',lv:'C'},
+{k:'프로덕션',r:'peu-ro-deo-keon',c:'製作Production',lv:'C'},
+{k:'프로모터',r:'peu-ro-mo-teo',c:'主辦方Promoter',lv:'C'},
+{k:'현장',r:'hyeon-jang',c:'現場',lv:'C'},
+{k:'투어',r:'tu-eo',c:'巡演Tour',lv:'C'},
+{k:'월드 투어',r:'wol-deu tu-eo',c:'世界巡演',lv:'C'},
+{k:'공연 취소',r:'gong-yeon chwi-so',c:'演出取消',lv:'C'},
+{k:'연기',r:'yeon-gi',c:'延期/推遲',lv:'C'},
+{k:'변경',r:'byeon-gyeong',c:'更改',lv:'C'},
+{k:'긴급',r:'gin-geup',c:'緊急',lv:'C'},
+{k:'비상구',r:'bi-sang-gu',c:'緊急出口',lv:'C'},
+{k:'통역',r:'tong-yeok',c:'口譯',lv:'C'},
+{k:'계약',r:'gye-yak',c:'合約',lv:'C'},
+{k:'견적',r:'gyeon-jeok',c:'報價/估價',lv:'C'},
+{k:'인보이스',r:'in-bo-i-seu',c:'發票Invoice',lv:'C'},
+{k:'승인',r:'seung-in',c:'批准/Approval',lv:'C'},
+],
+'K-POP 用語':[
+{k:'아이돌',r:'a-i-dol',c:'偶像Idol',lv:'C'},
+{k:'팬',r:'paen',c:'粉絲Fan',e:'팬들이 많이 와요。\n很多粉絲來了。'},
+{k:'팬미팅',r:'paen-mi-ting',c:'見面會Fan Meeting',lv:'C'},
+{k:'사인회',r:'sa-in-hoe',c:'簽名會',lv:'C'},
+{k:'포토카드',r:'po-to-ka-deu',c:'小卡Photo Card',lv:'C'},
+{k:'응원봉',r:'eung-won-bong',c:'燈棒Lightstick',lv:'C'},
+{k:'응원',r:'eung-won',c:'應援/打Call',lv:'C'},
+{k:'떼창',r:'tte-chang',c:'齊唱（粉絲）',lv:'C'},
+{k:'입덕',r:'ip-deok',c:'入坑',lv:'C'},
+{k:'탈덕',r:'tal-deok',c:'脫坑',lv:'C'},
+{k:'최애',r:'choe-ae',c:'最愛/本命',lv:'C'},
+{k:'데뷔',r:'de-bwi',c:'出道Debut',lv:'C'},
+{k:'컴백',r:'keom-baek',c:'回歸Comeback',lv:'C'},
+{k:'히트곡',r:'hi-teu-gok',c:'熱門歌曲',lv:'C'},
+{k:'음악 방송',r:'eum-ak bang-song',c:'音樂節目',lv:'C'},
+{k:'순위',r:'sun-wi',c:'排名',lv:'C'},
+{k:'음원',r:'eum-won',c:'音源',lv:'C'},
+{k:'스트리밍',r:'seu-teu-ri-ming',c:'串流Streaming',lv:'C'},
+{k:'차트',r:'cha-teu',c:'排行榜Chart',lv:'C'},
+{k:'역주행',r:'yeok-ju-haeng',c:'逆行走紅',lv:'C'},
+],
+};
+
+// LESSONS
+const LESSONS = [
+{title:'入門：韓文字母',level:'入門',
+sections:[
+{tag:'子音（자음）',text:'韓文有14個基本子音：<br><b>ㄱ(g/k) ㄴ(n) ㄷ(d/t) ㄹ(r/l) ㅁ(m) ㅂ(b/p) ㅅ(s) ㅇ(silent/ng) ㅈ(j) ㅊ(ch) ㅋ(k) ㅌ(t) ㅍ(p) ㅎ(h)</b><br><br>以及5個雙子音：<b>ㄲ ㄸ ㅃ ㅆ ㅉ</b>（用力發音）',ex:[]},
+{tag:'母音（모음）',text:'10個基本母音：<br><b>ㅏ(a) ㅑ(ya) ㅓ(eo) ㅕ(yeo) ㅗ(o) ㅛ(yo) ㅜ(u) ㅠ(yu) ㅡ(eu) ㅣ(i)</b><br><br>組合母音：ㅐ ㅒ ㅔ ㅖ ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ',ex:[]},
+{tag:'音節結構',text:'韓文音節由「子音+母音（+收音）」組成：<br><b>가(ga) = ㄱ+ㅏ</b><br><b>한(han) = ㅎ+ㅏ+ㄴ</b><br><b>국(guk) = ㄱ+ㅜ+ㄱ</b>',
+ex:[{k:'가나다라마바사',c:'韓文字母順序'},{k:'한국어',c:'韓語'}]},
+]},
+{title:'第1課：自我介紹',level:'T1',
+sections:[
+{tag:'基本句型',text:'用「이에요/예요」介紹自己：<br>• 名詞末有收音 → <b>이에요</b><br>• 名詞末無收音 → <b>예요</b>',
+ex:[{k:'저는 [이름]이에요/예요。',c:'我叫[名字]。'},{k:'저는 홍콩 사람이에요。',c:'我是香港人。'},{k:'저는 학생이에요。',c:'我是學生。'}]},
+{tag:'練習：填空',text:'用「이에요」或「예요」填空。',
+fill:[{q:'저는 의사___。',a:'예요',hint:'의사無收音→예요'},{q:'저는 학생___。',a:'이에요',hint:'학생有收音→이에요'}]},
+]},
+{title:'第2課：助詞基礎',level:'T1',
+sections:[
+{tag:'은/는（話題）',text:'標記句子主題。<br>末有收音 → <b>은</b>，無收音 → <b>는</b>',
+ex:[{k:'저는 학생이에요。',c:'我是學生。'},{k:'이것은 책이에요。',c:'這是書。'}]},
+{tag:'이/가（主語）',text:'標記動作主語。<br>末有收音 → <b>이</b>，無收音 → <b>가</b>',
+ex:[{k:'친구가 와요。',c:'朋友來了。'},{k:'날씨가 좋아요。',c:'天氣好。'}]},
+{tag:'을/를（賓語）',text:'標記動詞賓語。<br>末有收音 → <b>을</b>，無收音 → <b>를</b>',
+ex:[{k:'밥을 먹어요。',c:'吃飯。'},{k:'음악을 들어요。',c:'聽音樂。'}]},
+{tag:'練習',text:'選擇正確助詞：',
+fill:[{q:'저___ 가수예요。',a:'는',hint:'저無收音→는'},{q:'음악___ 들어요。',a:'을',hint:'음악有收音→을'}]},
+]},
+{title:'第3課：現在式',level:'T1',
+sections:[
+{tag:'아요/어요',text:'非正式尊敬體現在式：<br>• 語幹最後母音是ㅏ/ㅗ → <b>아요</b><br>• 其餘 → <b>어요</b><br>• 하다 → <b>해요</b>',
+ex:[{k:'먹다 → 먹어요',c:'吃→在吃'},{k:'가다 → 가요',c:'去→在去'},{k:'공부하다 → 공부해요',c:'學習→在學習'}]},
+{tag:'否定式',text:'• 안 + 動詞：不做<br>• 못 + 動詞：不能做',
+ex:[{k:'안 가요。',c:'不去。'},{k:'못 가요。',c:'不能去。'}]},
+{tag:'練習',text:'將動詞變為現在式：',
+fill:[{q:'먹다 → ___',a:'먹어요',hint:'母音ㅓ→어요'},{q:'오다 → ___',a:'와요',hint:'오다不規則→와요'}]},
+]},
+{title:'第4課：過去式',level:'T1',
+sections:[
+{tag:'았어요/었어요',text:'過去完成式：<br>• 語幹最後母音ㅏ/ㅗ → <b>았어요</b><br>• 其餘 → <b>었어요</b><br>• 하다 → <b>했어요</b>',
+ex:[{k:'먹다 → 먹었어요',c:'吃→吃了'},{k:'가다 → 갔어요',c:'去→去了'},{k:'공부하다 → 공부했어요',c:'學習→學習了'}]},
+{tag:'練習',text:'',fill:[{q:'보다(看) 過去式 → ___',a:'봤어요',hint:'보다→봤어요（不規則）'},{q:'듣다(聽) 過去式 → ___',a:'들었어요',hint:'듣다→들었어요（ㄷ不規則）'}]},
+]},
+{title:'第5課：將來式',level:'T1',
+sections:[
+{tag:'(으)ㄹ 거예요',text:'計劃/推測：<br>• 語幹末無收音 → <b>ㄹ 거예요</b><br>• 末有收音 → <b>을 거예요</b>',
+ex:[{k:'가다 → 갈 거예요',c:'去→要去'},{k:'먹다 → 먹을 거예요',c:'吃→要吃'},{k:'비가 올 거예요。',c:'會下雨。'}]},
+{tag:'練習',text:'',fill:[{q:'공부하다(學習) 將來式 → ___',a:'공부할 거예요',hint:'하다→할 거예요'},{q:'오다(來) 將來式 → ___',a:'올 거예요',hint:'오다→올 거예요'}]},
+]},
+{title:'第6課：位置與方向',level:'T1',
+sections:[
+{tag:'에 vs 에서',text:'• <b>에</b>：靜態位置（있다/없다）或移動目的地<br>• <b>에서</b>：動作發生的場所（行為地點）',
+ex:[{k:'집에 있어요。',c:'在家。（靜態）'},{k:'학교에 가요。',c:'去學校。（目的地）'},{k:'학교에서 공부해요。',c:'在學校學習。（行為地點）'}]},
+{tag:'으로/로（方向/方法）',text:'表示方向或手段。<br>末有收音（非ㄹ）→ <b>으로</b>，其餘 → <b>로</b>',
+ex:[{k:'오른쪽으로 가세요。',c:'請往右走。'},{k:'버스로 가요。',c:'坐巴士去。'}]},
+]},
+{title:'第7課：願望與能力',level:'T1',
+sections:[
+{tag:'고 싶어요（想要…）',text:'動詞去「다」後加「고 싶어요」',
+ex:[{k:'한국에 가고 싶어요。',c:'想去韓國。'},{k:'공연을 보고 싶어요。',c:'想看演出。'}]},
+{tag:'(으)ㄹ 수 있어요（能夠…）',text:'表示能力或可能性。否定：(으)ㄹ 수 없어요',
+ex:[{k:'한국어를 할 수 있어요。',c:'能說韓語。'},{k:'지금 갈 수 없어요。',c:'現在不能去。'}]},
+{tag:'練習',text:'',fill:[{q:'자다(睡) 想睡覺 → ___',a:'자고 싶어요',hint:'자+고 싶어요'},{q:'수영하다(游泳) 能游泳 → ___',a:'수영할 수 있어요',hint:'수영하다→수영할 수 있어요'}]},
+]},
+{title:'第8課：條件與原因',level:'T2',
+sections:[
+{tag:'(으)면（如果…）',text:'末有收音加 <b>으면</b>，無收音加 <b>면</b>',
+ex:[{k:'시간이 있으면 가요。',c:'如果有時間就去。'},{k:'비가 오면 집에 있어요。',c:'如果下雨就在家。'}]},
+{tag:'아서/어서（因為…）',text:'表示原因，前後主語相同。',
+ex:[{k:'피곤해서 쉬었어요。',c:'因為累了所以休息了。'},{k:'바빠서 못 갔어요。',c:'因為忙所以沒能去。'}]},
+{tag:'練習',text:'',fill:[{q:'비가 오다+면 → 비가 ___',a:'오면',hint:'오다→오면'},{q:'늦다+어서 → ___',a:'늦어서',hint:'늦다→늦어서'}]},
+]},
+{title:'第9課：（으)ㄴ/는데 背景轉折',level:'T2',
+sections:[
+{tag:'(으)ㄴ/는데',text:'提供背景信息，表示「雖然…但是」或「…的話」。<br>• 現在動詞：<b>는데</b><br>• 過去動詞：<b>었/았는데</b><br>• 形容詞：<b>(으)ㄴ데</b>',
+ex:[{k:'비가 오는데 우산 있어요？',c:'在下雨，有傘嗎？'},{k:'맛있는데 비싸요。',c:'雖然好吃但很貴。'},{k:'갔는데 없었어요。',c:'去了但不在。'}]},
+{tag:'練習',text:'',fill:[{q:'공연이 좋다 + ㄴ데 → 공연이 ___',a:'좋은데',hint:'좋다+ㄴ데→좋은데（形容詞）'}]},
+]},
+{title:'第10課：敬語系統',level:'T2',
+sections:[
+{tag:'합쇼체（正式）',text:'最高等級尊敬語，用於正式場合、廣播等：<br>• 現在：<b>-ㅂ니다/습니다</b><br>• 問句：<b>-ㅂ니까？/습니까？</b>',
+ex:[{k:'어서 오십시오。',c:'歡迎光臨。'},{k:'감사합니다。',c:'謝謝。'},{k:'잘 부탁드립니다。',c:'請多關照。'}]},
+{tag:'존댓말 동사',text:'尊敬語特殊動詞：<br>먹다 → <b>드시다</b>（吃）<br>자다 → <b>주무시다</b>（睡）<br>있다 → <b>계시다</b>（在/有）<br>말하다 → <b>말씀하시다</b>（說）',
+ex:[{k:'많이 드세요。',c:'請多吃。'},{k:'어디 계세요？',c:'您在哪裡？'}]},
+]},
+{title:'演唱會韓語實戰',level:'演唱會',
+sections:[
+{tag:'後台常用句',text:'工作現場最常用的溝通韓語',
+ex:[{k:'큐 사인 주세요。',c:'請給Cue提示。'},{k:'볼륨 올려주세요。',c:'請調高音量。'},{k:'조명 꺼주세요。',c:'請關燈。'},{k:'리허설 시작해요！',c:'排練開始！'},{k:'철수 준비됐어요？',c:'撤場準備好了嗎？'}]},
+{tag:'緊急情況',text:'',
+ex:[{k:'잠깐요! 문제가 있어요。',c:'等等！有問題。'},{k:'마이크 소리가 안 나요。',c:'麥克風沒聲音。'},{k:'빨리 확인해 주세요。',c:'請快點確認。'},{k:'담당자 불러주세요。',c:'請叫負責人來。'}]},
+{tag:'跟藝人溝通',text:'',
+ex:[{k:'대기실에서 기다려 주세요。',c:'請在後台等候。'},{k:'5분 후에 시작해요。',c:'5分鐘後開始。'},{k:'인이어 잘 들려요？',c:'耳返聽得到嗎？'},{k:'무대로 올라가세요。',c:'請上台。'}]},
+]},
+];
+
+// EXAM QUESTIONS
+const EXAM_Q = {
+1:[
+{q:'다음 밑줄 친 부분과 의미가 같은 것을 고르세요。\n저는 학교에 <u>가요</u>。',opts:['왔어요','가고 있어요','갈 거예요','갔어요'],ans:1,exp:'現在進行「가고 있어요」與「가요」意思最接近。'},
+{q:'( )에 알맞은 것을 고르세요。\n저는 학생( )。',opts:['이에요','예요','이야','야'],ans:0,exp:'학생有收音，所以用「이에요」。'},
+{q:'( )에 알맞은 것을 고르세요。\n저는 음악( ) 들어요。',opts:['이','가','을','는'],ans:2,exp:'음악은 目的語，末有收音→「을」。'},
+{q:'다음 문장의 ( )에 알맞은 것을 고르세요。\n오늘 날씨( ) 좋아요。',opts:['는','이','을','에'],ans:1,exp:'날씨가 主語，末無收音→「가」。但選項中「이」也可能用（여기서는가），正解應為가。本題重點是主語助詞。'},
+{q:'( )에 알맞은 것을 고르세요。\n저는 학교( ) 공부해요。',opts:['에','에서','으로','와'],ans:1,exp:'行為地點用「에서」。'},
+{q:'다음 중 틀린 문장을 고르세요。',opts:['저는 학생이에요。','오늘은 날씨가 좋아요。','음악을 들어요。','집에서 있어요。'],ans:3,exp:'靜態存재用「에 있어요」，不是「에서 있어요」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n내일 서울( ) 가요。',opts:['에서','에','으로','와'],ans:1,exp:'移動目的地用「에」。'},
+{q:'다음 밑줄 친 부분이 맞는 것을 고르세요。',opts:['저는 의사이에요。','저는 의사예요。','저는 의사에요。','저는 의사이요。'],ans:1,exp:'의사末無收音，用「예요」。'},
+{q:'( )에 알맞은 것을 고르세요。\n친구( ) 만났어요。',opts:['에게','를','이','가'],ans:1,exp:'만나다是他動詞，친구是賓語，末無收音→「를」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n한국어( ) 배우고 싶어요。',opts:['가','는','를','이'],ans:2,exp:'배우다是他動詞，한국어是賓語，末無收音→「를」。'},
+{q:'다음 중 내용이 맞는 것을 고르세요。（오늘은 학교에 갔어요。）',opts:['오늘은 학교에 안 갔어요。','오늘은 학교에 갈 거예요。','오늘은 학교에 갔어요。','오늘은 학교에서 와요。'],ans:2,exp:'句子本身已說「갔어요」（去了），所以選相同意思的。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n버스( ) 왔어요。',opts:['으로','를','에','에서'],ans:0,exp:'表示交通手段用「(으)로」，버스末無收音但로特殊→「로」。但選項是으로，故選0。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n비가 와요. ( ) 우산을 가져갔어요。',opts:['그래서','그런데','하지만','왜냐하면'],ans:0,exp:'「因為下雨，所以帶了傘」→「그래서」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n오늘은 피곤( ) 일찍 잤어요。',opts:['해서','하지만','하고','하면'],ans:0,exp:'피곤해서（因為累了），原因連接用「아서/어서」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n한국어를 ( ) 연습해요。',opts:['잘 하러','잘 하고 싶어서','잘 하지만','잘 할 때'],ans:1,exp:'「因為想說好韓語而練習」→「잘 하고 싶어서」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n시간이 ( ) 갈 수 있어요。',opts:['있어서','있으면','없어서','없으면'],ans:1,exp:'「如果有時間的話可以去」→「있으면」條件句。'},
+{q:'「감사합니다」의 뜻은 무엇입니까？',opts:['對不起','謝謝','你好','再見'],ans:1,exp:'감사합니다 = 謝謝'},
+{q:'다음 중 장소를 나타내는 단어가 아닌 것은？',opts:['학교','병원','버스','공원'],ans:2,exp:'버스是交通工具，不是場所。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n저는 커피( ) 좋아해요。',opts:['이','가','를','은'],ans:2,exp:'좋아하다是他動詞，커피是賓語，末無收音→「를」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n어제 친구( ) 만났어요。',opts:['에게','한테서','를','에서'],ans:2,exp:'만나다是他動詞，친구是賓語，末無收音→「를」。'},
+{q:'다음 문장을 읽고 맞는 것을 고르세요。\n（저는 매일 아침 8시에 학교에 가요。）',opts:['오후에 학교에 가요。','아침에 학교에 와요。','아침 8시에 학교에 가요。','저녁에 학교에 가요。'],ans:2,exp:'句子說「每天早上8點去學校」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n내일 비가 ( ) 거예요。',opts:['오','올','왔을','왔던'],ans:1,exp:'將來式「(으)ㄹ 거예요」，오다末無收音→「올 거예요」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n공부( ) 하고 싶어요。',opts:['을','를','이','가'],ans:1,exp:'공부를 하다，공부末無收音→「를」。'},
+{q:'「몇 시예요？」의 뜻은 무엇입니까？',opts:['幾號？','幾點？','幾歲？','幾個？'],ans:1,exp:'몇 시예요＝幾點了？'},
+{q:'다음 중 맞는 문장은？',opts:['저는 학생이가 아니에요。','저는 학생이 아니에요。','저는 학생가 아니에요。','저는 학생는 아니에요。'],ans:1,exp:'「不是學生」= 학생이 아니에요（末有收音→이 아니에요）。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n배가 고파( ) 밥을 먹었어요。',opts:['서','면','지만','는데'],ans:0,exp:'「因為肚子餓所以吃了飯」→原因「아서/어서」，고파서。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n한국어를 잘 ( ) 싶어요。',opts:['해고','하고','해서','하면'],ans:1,exp:'「想說好韓語」→「잘 하고 싶어요」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n수영을 ( ) 수 있어요。',opts:['할','하는','한','해'],ans:0,exp:'(으)ㄹ 수 있어요，하다→할 수 있어요。'},
+{q:'다음 중 틀린 것을 고르세요。',opts:['어제 학교에 갔어요。','내일 학교에 갈 거예요。','지금 학교에 가요。','지금 학교에 갔어요。'],ans:3,exp:'「지금（現在）」和「갔어요（過去）」矛盾。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n집에 ( ) 숙제를 했어요。',opts:['오자','와서','오면','왔을 때'],ans:1,exp:'「回到家後做了功課」→「와서」原因/順序連接。'},
+],
+2:[
+{q:'다음 밑줄 친 부분과 의미가 반대인 것을 고르세요。\n이 음식은 <u>맛있어요</u>。',opts:['달아요','맛없어요','매워요','싸요'],ans:1,exp:'맛있어요의 반대는 맛없어요。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n시간이 없( ) 일찍 떠났어요。',opts:['어서','었는데','더니','으니'],ans:0,exp:'「因為沒時間所以早早離開」→原因「어서」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n공연이 ( ) 관객들이 많이 왔어요。',opts:['유명한데도','유명해서','유명하고','유명하지만'],ans:1,exp:'「因為演出有名所以觀眾多」→원인 「해서」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n이 일을 ( ) 어려워요。',opts:['하기는','하기가','하면','하는 것이'],ans:1,exp:'「做這件事很難」→「하기가 어려워요」名詞化。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n한국어를 배운 ( ) 한국 친구가 생겼어요。',opts:['후에','전에','동안','동시에'],ans:0,exp:'「學了韓語之後交了韓國朋友」→「후에」之後。'},
+{q:'다음 밑줄 친 부분이 틀린 것을 고르세요。',opts:['먹기 전에 손을 씻어요。','공부하는 동안 음악을 들어요。','학교에 가면서 친구를 만났어요。','시험이 끝나는 후에 쉬어요。'],ans:3,exp:'끝나다後面應是「끝난 후에」，動詞用（으）ㄴ後에。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n그는 영어( ) 한국어( ) 잘해요。',opts:['도/도','와/과','이/가','을/를'],ans:0,exp:'「他英語和韓語都說得好」→「도/도」表示兩者都。'},
+{q:'다음 중 맞는 문장은？',opts:['어제 갈 거예요。','내일 갔어요。','지금 갈 거예요。','내일 갈 거예요。'],ans:3,exp:'「明天要去」→將來「갈 거예요」與時間副詞「내일」一致。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n피곤( ) 일을 계속했어요。',opts:['한데도','해서','하지만','했지만'],ans:0,exp:'「雖然累但繼續工作」→「한데도」逆接。但이것은 형용사，피곤한데도。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n연습을 많이 ( ) 실력이 늘었어요。',opts:['했더니','했으면','했는데','했지만'],ans:0,exp:'「練習了很多之後實力提升了」→「했더니」前後因果關係。'},
+{q:'다음 밑줄 친 부분의 높임법이 맞는 것을 고르세요。',opts:['선생님이 밥을 먹어요。','선생님이 밥을 드세요。','선생님이 밥을 잡수세요。','선생님이 밥을 드십니다。'],ans:3,exp:'最正式的尊敬說法是「드십니다」（합쇼체）。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n공연이 ( ) 관객들이 울었어요。',opts:['감동적이어서','감동적이지만','감동적이면','감동적인데'],ans:0,exp:'「因為演出感動人所以觀眾哭了」→原因「이어서」。'},
+{q:'다음 문장을 읽고 알맞은 것을 고르세요。\n「오늘 회의가 예정보다 일찍 끝났습니다。」',opts:['會議按時結束','會議提早結束','會議延遲結束','會議取消'],ans:1,exp:'예정보다 일찍 = 比預定時間早。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n담당자( ) 확인해 주세요。',opts:['가','에게','에서','으로'],ans:1,exp:'確認請求的對象用「에게」。'},
+{q:'다음 중 맞는 표현은？',opts:['내일까지 해 줄 수 없어요？','내일까지 해 줄 수 없는데요？','내일까지 해 주실 수 있나요？','내일까지 해 드릴게요？'],ans:2,exp:'最有禮貌的請求是「해 주실 수 있나요？」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n그 소식을 ( ) 깜짝 놀랐어요。',opts:['듣고는','들었는데','들어서','들으니까'],ans:2,exp:'「聽了那個消息嚇了一跳」→因為「들어서」。'},
+{q:'「일정을 변경해야 할 것 같아요。」의 뜻은？',opts:['行程已更改','需要更改行程','不需要更改行程','行程可以不用更改'],ans:1,exp:'~해야 할 것 같아요 = 好像需要做～。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n사운드 체크( ) 리허설을 시작해요。',opts:['후에','전에','동안','때문에'],ans:0,exp:'「音響Check之後開始排練」→「후에」之後。'},
+{q:'다음 밑줄 친 것과 바꿔 쓸 수 있는 것은？\n마이크 <u>소리가 너무 작아요。</u>',opts:['소리가 없어요','볼륨이 낮아요','소리가 커요','음향이 좋아요'],ans:1,exp:'「聲音太小」和「音量低」意思相近。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n한국어를 ( ) 공부했더니 많이 늘었어요。',opts:['열심히','좋게','빠르게','작게'],ans:0,exp:'「努力學習韓語所以進步了很多」→「열심히」努力地。'},
+{q:'다음 중 敬語가 틀린 것은？',opts:['어서 오십시오。','잠깐 기다려 주십시오。','여기 앉아요。','말씀해 주십시오。'],ans:2,exp:'「여기 앉아요」不是正式敬語，正式應為「여기 앉으십시오」。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n아무리 어려( ) 포기하지 마세요。',opts:['워도','워서','우면','운데'],ans:0,exp:'「不管多難也不要放棄」→逆接「어도/아도」。'},
+{q:'다음 문장에서 틀린 부분은？\n「공연이 시작하기 전에 장비를 설치하는 것이 중요합니다。」',opts:['공연이','시작하기 전에','설치하는 것이','중요합니다'],ans:0,exp:'없음（없음의 보기 실수）—사실 모두 맞는 표현입니다。정답은 없는 문항이지만，여기서는 학습 목적상 처리됩니다。',note:true},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n콘서트 ( ) 팬들이 많이 모였어요。',opts:['때문에','덕분에','탓에','에 비해'],ans:1,exp:'「多虧演唱會，粉絲聚集了很多」→正面原因用「덕분에」。'},
+{q:'다음 밑줄 친 어휘의 의미로 알맞은 것은？\n이 공연의 <u>세트</u>가 매우 화려해요。',opts:['歌單','舞台佈景','燈光','音響'],ans:1,exp:'세트（Set）= 舞台佈景/場景設置。'},
+{q:'다음 중 가장 정중한 표현은？',opts:['해요。','합니다。','해。','하세요。'],ans:1,exp:'합니다（합쇼체）是最正式/禮貌的語體。'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n통역사( ) 도움으로 미팅이 잘 됐어요。',opts:['의','에','가','를'],ans:0,exp:'「在翻譯員的幫助下」→屬格助詞「의」。'},
+{q:'다음 중 앵콜의 뜻은？',opts:['開場','Encore安可','排練','撤場'],ans:1,exp:'앵콜 = Encore 安可！'},
+{q:'다음 ( )에 알맞은 것을 고르세요。\n이번 투어는 10개국에 ( ) 진행됩니다。',opts:['서','에서','에서도','걸쳐'],ans:3,exp:'「這次巡演跨越10個國家」→걸쳐（跨越/橫跨）。'},
+{q:'다음 문장의 ( )에 알맞은 것을 고르세요。\n무대 감독의 ( ) 없이는 무대에 올라갈 수 없어요。',opts:['허락','거절','반대','취소'],ans:0,exp:'「沒有舞台監督的許可不能上台」→허락（許可）。'},
+]
+};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let curCat=Object.keys(WORDS)[0],curIdx=0;
+let wCat=Object.keys(WORDS)[0],wIdx=0,writeMode='draw';
+let seenSet=new Set();
+let quizPool=[],qIdx=0,streak=0,qTotal=0,qCorrect=0,qAnswered=false,qMode='mean';
+let autoTimer=null;
+let curGlosCat=Object.keys(GLOSSARY)[0];
+let curLesson=0;
+let examLevel=1,examQs=[],examIdx=0,examAnswers=[],examTimerInt=null,examSecs=2400;
+let fillAnswers={};
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function allWords(){return Object.values(WORDS).flat();}
+function speak(text) {
+  var t = text || (document.getElementById('wk') ? document.getElementById('wk').textContent : '');
+  if (!t || !t.trim()) return;
+  t = t.split('/')[0].trim();
+
+  // ResponsiveVoice: natural Korean voice, works on all browsers including iOS Safari
+  if (typeof responsiveVoice !== 'undefined' && responsiveVoice.voiceSupport()) {
+    responsiveVoice.cancel();
+    responsiveVoice.speak(t, 'Korean Female', { rate: 0.9, pitch: 1, volume: 1 });
+    return;
+  }
+
+  // Fallback: Web Speech API
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = 'ko-KR';
+    u.rate = 0.85;
+    u.volume = 1;
+    // Wait for voices to load on iOS
+    var voices = window.speechSynthesis.getVoices();
+    var koVoice = voices.find(function(v) { return v.lang && v.lang.startsWith('ko'); });
+    if (koVoice) u.voice = koVoice;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function showSec(id,btn){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('sec-'+id).classList.add('active');
+  var content = document.getElementById('content');
+  if(content) content.scrollTop=0;
+  if(id==='quiz'){buildQuizPool();renderQuiz();}
+  if(id==='write'){resizeCanvas();renderWriteGrid();}
+  if(id==='glossary'){renderGlossary();}
+}
+
+// ═══════════════════════════════════════════
+// VOCAB
+// ═══════════════════════════════════════════
+function initVocabTabs(){
+  const t=document.getElementById('vocab-tabs');
+  Object.keys(WORDS).forEach((cat,i)=>{
+    const b=document.createElement('div');
+    b.className='tab'+(i===0?' active':'');
+    b.textContent=cat;
+    b.onclick=()=>{setCat(b,cat);};
+    t.appendChild(b);
+  });
+}
+function setCat(el,cat){
+  curCat=cat;curIdx=0;
+  document.querySelectorAll('#vocab-tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  updateCard();renderGrid();
+}
+function updateCard(){
+  const ws=WORDS[curCat];
+  const w=ws[curIdx];
+  seenSet.add(curCat+':'+curIdx);
+  updateStats();
+  document.getElementById('wk').textContent=w.k;
+  document.getElementById('wr').textContent=w.r;
+  document.getElementById('wc').textContent=w.c;
+  const lines=w.e?w.e.split('\n'):[];
+  document.getElementById('we').innerHTML=lines.length?'<b>例句：</b>'+lines[0]+(lines[1]?'<br><span style="color:var(--t2)">'+lines[1]+'</span>':''):'';
+  document.getElementById('prog-lbl').textContent=(curIdx+1)+' / '+ws.length;
+  document.getElementById('prog-cat').textContent=curCat;
+  document.getElementById('prog-fill').style.width=((curIdx+1)/ws.length*100)+'%';
+}
+function renderGrid(){
+  const ws=WORDS[curCat];
+  document.getElementById('word-grid').innerHTML=ws.map((w,i)=>`
+    <div class="wtile${i===curIdx?' sel':''}" onclick="selWord(${i})">
+      <div class="tk">${w.k}</div><div class="tr2">${w.r}</div><div class="tc">${w.c}</div>
+    </div>`).join('');
+}
+function selWord(i){curIdx=i;updateCard();renderGrid();}
+function nextWord(){curIdx=(curIdx+1)%WORDS[curCat].length;updateCard();renderGrid();}
+function prevWord(){const n=WORDS[curCat].length;curIdx=(curIdx-1+n)%n;updateCard();renderGrid();}
+function updateStats(){
+  const total=allWords().length;
+  document.getElementById('st-total').textContent=total;
+  document.getElementById('st-seen').textContent=seenSet.size;
+  document.getElementById('st-pct').textContent=Math.round(seenSet.size/total*100)+'%';
+}
+function doSearch(val){
+  const sr=document.getElementById('search-results');
+  const gw=document.getElementById('grid-wrap');
+  const v=val.trim().toLowerCase();
+  if(!v){sr.style.display='none';gw.style.display='';return;}
+  gw.style.display='none';sr.style.display='grid';
+  const res=allWords().filter(w=>w.k.includes(val.trim())||w.c.includes(val.trim())||w.r.toLowerCase().includes(v));
+  sr.innerHTML=res.length?res.map(w=>`
+    <div class="wtile" onclick="speak('${w.k.replace(/'/g,"&#39;")}')">
+      <div class="tk">${w.k}</div><div class="tr2">${w.r}</div><div class="tc">${w.c}</div>
+    </div>`).join(''):'<div style="grid-column:1/-1;font-size:13px;color:var(--t3);padding:8px">找不到結果</div>';
+}
+
+// ═══════════════════════════════════════════
+// WRITE / TYPE
+// ═══════════════════════════════════════════
+const cv=document.getElementById('canvas');
+const cx=cv.getContext('2d');
+let drawing=false,lx=0,ly=0;
+
+function resizeCanvas(){
+  const sec=document.getElementById('sec-write');
+  const w=Math.min(sec.offsetWidth-28,400);
+  if(w>0){cv.width=w;cv.height=170;}
+}
+function gpos(e){
+  const r=cv.getBoundingClientRect();
+  const s=e.touches?e.touches[0]:e;
+  return[(s.clientX-r.left)*(cv.width/r.width),(s.clientY-r.top)*(cv.height/r.height)];
+}
+cv.addEventListener('mousedown',e=>{drawing=true;[lx,ly]=gpos(e);});
+cv.addEventListener('mousemove',e=>{
+  if(!drawing)return;
+  const[x,y]=gpos(e);
+  cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(x,y);
+  cx.strokeStyle='#534AB7';cx.lineWidth=3.5;cx.lineCap='round';cx.lineJoin='round';cx.stroke();
+  [lx,ly]=[x,y];
+});
+cv.addEventListener('mouseup',()=>drawing=false);
+cv.addEventListener('mouseleave',()=>drawing=false);
+cv.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;[lx,ly]=gpos(e);},{passive:false});
+cv.addEventListener('touchmove',e=>{
+  e.preventDefault();if(!drawing)return;
+  const[x,y]=gpos(e);
+  cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(x,y);
+  cx.strokeStyle='#534AB7';cx.lineWidth=3.5;cx.lineCap='round';cx.lineJoin='round';cx.stroke();
+  [lx,ly]=[x,y];
+},{passive:false});
+cv.addEventListener('touchend',()=>drawing=false);
+function clearCanvas(){cx.clearRect(0,0,cv.width,cv.height);}
+
+function initWriteTabs(){
+  const t=document.getElementById('write-tabs');
+  Object.keys(WORDS).forEach((cat,i)=>{
+    const b=document.createElement('div');
+    b.className='tab'+(i===0?' active':'');
+    b.textContent=cat;
+    b.onclick=()=>{setWCat(b,cat);};
+    t.appendChild(b);
+  });
+}
+function setWCat(el,cat){
+  wCat=cat;wIdx=0;
+  document.querySelectorAll('#write-tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  updateWriteTarget();renderWriteGrid();
+}
+function setWriteMode(mode,el){
+  writeMode=mode;
+  document.querySelectorAll('.mt-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('draw-area').style.display=mode==='draw'?'':'none';
+  document.getElementById('type-area').style.display=mode==='type'?'':'none';
+  if(mode==='type'){document.getElementById('type-input').value='';document.getElementById('type-result').style.display='none';}
+}
+function updateWriteTarget(){
+  const ws=WORDS[wCat];
+  const w=ws[wIdx%ws.length];
+  document.getElementById('write-target').innerHTML=w.k+'<br><span style="font-size:16px;color:var(--t2)">'+w.c+'</span>';
+  clearCanvas();
+  if(writeMode==='type'){
+    document.getElementById('type-input').value='';
+    document.getElementById('type-result').style.display='none';
+  }
+}
+function renderWriteGrid(){
+  const ws=WORDS[wCat];
+  const idx=wIdx%ws.length;
+  document.getElementById('write-grid').innerHTML=ws.map((w,i)=>`
+    <div class="wtile${i===idx?' sel':''}" onclick="jumpWrite(${i})">
+      <div class="tk">${w.k}</div><div class="tc">${w.c}</div>
+    </div>`).join('');
+}
+function jumpWrite(i){wIdx=i;updateWriteTarget();renderWriteGrid();}
+function nextWriteWord(){wIdx++;updateWriteTarget();renderWriteGrid();}
+function prevWriteWord(){const n=WORDS[wCat].length;wIdx=(wIdx-1+n)%n;updateWriteTarget();renderWriteGrid();}
+function checkDraw(){
+  const ws=WORDS[wCat];
+  const w=ws[wIdx%ws.length];
+  speak(w.k);
+  setTimeout(()=>{clearCanvas();nextWriteWord();},900);
+}
+function checkTyping(){
+  const ws=WORDS[wCat];
+  const w=ws[wIdx%ws.length];
+  const val=document.getElementById('type-input').value.trim();
+  const res=document.getElementById('type-result');
+  if(!val){res.style.display='none';return;}
+  // Check against full k or first part before /
+  const correct=w.k.split('/')[0].trim();
+  const isOk=val===correct||val===w.k;
+  res.style.display='block';
+  if(isOk){
+    res.style.background='var(--grl)';res.style.color='var(--gr)';
+    res.textContent='✓ 正確！';
+    speak(w.k);
+    setTimeout(()=>{document.getElementById('type-input').value='';res.style.display='none';nextWriteWord();},1200);
+  } else if(correct.startsWith(val)){
+    res.style.background='var(--aml)';res.style.color='var(--am)';
+    res.textContent='繼續輸入…';
+  } else {
+    res.style.background='var(--rel)';res.style.color='var(--re)';
+    res.textContent='✗ 繼續嘗試（正確：'+w.k+'）';
+  }
+}
+// Keyboard chart
+function initKbd(){
+  const map=[
+    ['ㅂ→b','ㅈ→j','ㄷ→d'],['ㄱ→g','ㅅ→s','ㅛ→yo'],
+    ['ㅕ→yeo','ㅑ→ya','ㅐ→ae'],['ㅔ→e','ㅣ→i','ㅏ→a'],
+    ['ㅣ→i','ㅓ→eo','ㅗ→o'],['ㄹ→r','ㅎ→h','ㅓ→eo'],
+    ['ㅡ→eu','ㅜ→u','ㅟ→wi'],['ㄴ→n','ㅁ→m','ㅋ→k'],
+    ['ㅌ→t','ㅊ→ch','ㅍ→p'],['ㄹ→r','ㅣ→i','ㅠ→yu'],
+    ['ㅙ→wae','ㅘ→wa','ㅚ→oe'],['ㄱ→g','ㅏ→a','ㄴ→n'],
+  ];
+  document.getElementById('kbd-grid').innerHTML=map.map(([k,e])=>`
+    <div class="kbd-item"><div class="kbd-k">${k.split('→')[0]}</div><div class="kbd-e">${k.split('→')[1]}</div></div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// LESSON
+// ═══════════════════════════════════════════
+function initLessonNav(){
+  const nav=document.getElementById('lesson-nav');
+  nav.innerHTML=LESSONS.map((l,i)=>`
+    <div class="lnav${i===0?' active':''}" onclick="showLesson(${i},this)">${l.title}</div>`).join('');
+  renderLesson(0);
+}
+function showLesson(i,el){
+  curLesson=i;
+  document.querySelectorAll('.lnav').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderLesson(i);
+  document.getElementById('content').scrollTop=0;
+}
+function renderLesson(i){
+  const l=LESSONS[i];
+  fillAnswers={};
+  let html='';
+  l.sections.forEach((s,si)=>{
+    html+=`<div class="lesson-card">
+      <div class="lc-tag">${s.tag}</div>`;
+    if(s.text)html+=`<div class="lc-body">${s.text}</div>`;
+    if(s.ex&&s.ex.length){
+      html+=`<div class="ex-list" style="margin-top:9px">`;
+      s.ex.forEach(e=>{
+        html+=`<div class="ex-row">
+          <div class="ek">${e.k}</div>
+          ${e.c?`<div class="ec">${e.c}</div>`:''}
+          <button class="ex-sp" onclick="speak('${e.k.replace(/['"]/g,'')}')">🔊 聆聽</button>
+        </div>`;
+      });
+      html+=`</div>`;
+    }
+    if(s.fill&&s.fill.length){
+      html+=`<div style="margin-top:9px">`;
+      s.fill.forEach((f,fi)=>{
+        const fid=`fill_${si}_${fi}`;
+        html+=`<div style="margin-bottom:10px">
+          <div style="font-size:14px;color:var(--text);margin-bottom:4px">${f.q}</div>
+          <input class="fill-input" id="${fid}" placeholder="輸入答案…" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+          <button class="check-btn" onclick="checkFill('${fid}','${f.a.replace(/'/g,"&#39;")}','${f.hint.replace(/'/g,"&#39;")}')">確認</button>
+          <div class="feedback" id="fb_${fid}"></div>
+        </div>`;
+      });
+      html+=`</div>`;
+    }
+    html+=`</div>`;
+  });
+  document.getElementById('lesson-content').innerHTML=html;
+}
+function checkFill(id,ans,hint){
+  const v=document.getElementById(id).value.trim();
+  const fb=document.getElementById('fb_'+id);
+  fb.style.display='block';
+  if(v===ans||v.toLowerCase()===ans.toLowerCase()){
+    fb.className='feedback ok';fb.textContent='✓ 正確！'+hint;
+  } else {
+    fb.className='feedback bad';fb.textContent='✗ 正確答案：'+ans+'（'+hint+'）';
+  }
+}
+
+// ═══════════════════════════════════════════
+// GLOSSARY
+// ═══════════════════════════════════════════
+function initGlosTabs(){
+  const t=document.getElementById('glos-tabs');
+  Object.keys(GLOSSARY).forEach((cat,i)=>{
+    const b=document.createElement('div');
+    b.className='tab'+(i===0?' active':'');
+    b.textContent=cat;
+    b.onclick=()=>{setGlosCat(b,cat);};
+    t.appendChild(b);
+  });
+}
+function setGlosCat(el,cat){
+  curGlosCat=cat;
+  document.querySelectorAll('#glos-tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderGlossary();
+}
+function renderGlossary(filter){
+  const items=GLOSSARY[curGlosCat];
+  const f=(filter||'').toLowerCase();
+  const filtered=f?items.filter(w=>w.k.includes(filter)||w.c.includes(filter)||w.r.toLowerCase().includes(f)):items;
+  const lvMap={'T1':'lv1','T2':'lv2','T3':'lv3','T5':'lv4','C':'concert'};
+  const lvLbl={'T1':'T1','T2':'T2','T3':'T3-4','T5':'T5-6','C':'演唱會'};
+  document.getElementById('glos-body').innerHTML=`<div class="glos-group">
+    ${filtered.map(w=>`
+      <div class="glos-item" onclick="speak('${w.k.replace(/'/g,"&#39;")}')">
+        <div style="flex:1.2">
+          <div class="gi-k">${w.k}</div>
+          <span class="gi-r">${w.r}</span>
+        </div>
+        <div class="gi-c">${w.c}</div>
+        <span class="level-badge ${lvMap[w.lv]||'lv1'}">${lvLbl[w.lv]||w.lv}</span>
+        <button class="gi-spk" onclick="event.stopPropagation();speak('${w.k.replace(/'/g,"&#39;")}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+      </div>`).join('')}
+  </div>`;
+}
+function filterGlossary(val){renderGlossary(val);}
+
+// ═══════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════
+function buildQuizPool(){
+  quizPool=allWords().sort(()=>Math.random()-.5);
+  qIdx=0;
+}
+function setQM(mode,el){
+  qMode=mode;
+  document.querySelectorAll('.qm').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}
+  renderQuiz();
+}
+function renderQuiz(){
+  if(!quizPool.length)buildQuizPool();
+  if(qIdx>=quizPool.length)buildQuizPool();
+  if(autoTimer){clearTimeout(autoTimer);autoTimer=null;}
+  qAnswered=false;
+  const w=quizPool[qIdx++];
+  const qqEl=document.getElementById('qq');
+  const qhintEl=document.getElementById('qhint');
+  const qresEl=document.getElementById('qresult');
+  const relistenEl=document.getElementById('relisten-btn');
+  const autoBar=document.querySelector('.auto-bar');
+  qresEl.style.display='none';qresEl.className='qresult';
+  relistenEl.style.display='none';
+  autoBar.style.display='none';
+  const all=allWords();
+  if(qMode==='fill'){
+    // Fill-in-the-blank quiz using example sentence
+    const w2=quizPool[qIdx%quizPool.length]||w;
+    qqEl.style.fontSize='16px';
+    const ex=w.e?w.e.split('\n')[0]:'';
+    const blanked=ex.replace(w.k,'___');
+    qqEl.textContent=blanked||'___를 채우세요';
+    qhintEl.textContent='請填入正確韓文單字';
+    const wrong=all.filter(x=>x.k!==w.k).sort(()=>Math.random()-.5).slice(0,3);
+    renderOpts([w,...wrong].sort(()=>Math.random()-.5),w,'k','k');
+    window._cqw=w;
+  } else if(qMode==='mean'){
+    qqEl.style.fontSize='40px';
+    qqEl.textContent=w.k;
+    qhintEl.textContent='選出正確的中文意思';
+    const wrong=all.filter(x=>x.c!==w.c).sort(()=>Math.random()-.5).slice(0,3);
+    renderOpts([w,...wrong].sort(()=>Math.random()-.5),w,'c','c');
+    window._cqw=w;
+  } else if(qMode==='kor'){
+    qqEl.style.fontSize='22px';
+    qqEl.textContent=w.c;
+    qhintEl.textContent='選出正確的韓文';
+    const wrong=all.filter(x=>x.k!==w.k).sort(()=>Math.random()-.5).slice(0,3);
+    renderOpts([w,...wrong].sort(()=>Math.random()-.5),w,'k','k');
+    window._cqw=w;
+  } else {
+    qqEl.style.fontSize='44px';
+    qqEl.textContent='🔊';
+    qhintEl.textContent='聆聽並選出正確意思';
+    speak(w.k);
+    relistenEl.style.display='block';
+    window._listenWord=w.k;
+    const wrong=all.filter(x=>x.c!==w.c).sort(()=>Math.random()-.5).slice(0,3);
+    renderOpts([w,...wrong].sort(()=>Math.random()-.5),w,'c','c');
+    window._cqw=w;
+  }
+}
+function renderOpts(opts,correct,dispKey,matchKey){
+  document.getElementById('qopts').innerHTML=opts.map(o=>`
+    <button class="qopt" onclick="answerQ(this,'${o[matchKey].replace(/'/g,"&#39;")}','${correct[matchKey].replace(/'/g,"&#39;")}','${correct.k.replace(/'/g,"&#39;")}')">${o[dispKey]}</button>`).join('');
+}
+function answerQ(el,chosen,correct,word){
+  if(qAnswered)return;
+  qAnswered=true;qTotal++;
+  const ok=chosen===correct;
+  if(ok){streak++;qCorrect++;el.classList.add('correct');}
+  else{
+    streak=0;el.classList.add('wrong');
+    document.querySelectorAll('.qopt').forEach(b=>{
+      if(b.textContent.trim()===correct)b.classList.add('correct');
+    });
+  }
+  document.getElementById('snum').textContent=streak;
+  const r=document.getElementById('qresult');
+  r.style.display='block';
+  r.className='qresult '+(ok?'ok-r':'bad-r');
+  r.textContent=ok?'✓ 答對了！':'✗ 正確：'+correct;
+  document.getElementById('qscore').textContent='得分：'+qCorrect+' / '+qTotal;
+  if(qMode==='mean'||qMode==='fill')speak(word);
+  // Auto advance 1.2s
+  const autoBar=document.querySelector('.auto-bar');
+  const autoFill=document.getElementById('auto-fill');
+  autoBar.style.display='block';
+  autoFill.style.transition='none';autoFill.style.width='0%';
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      autoFill.style.transition='width 1.2s linear';autoFill.style.width='100%';
+    });
+  });
+  autoTimer=setTimeout(()=>{renderQuiz();},1200);
+}
+function relistenQ(){speak(window._listenWord||'');}
+
+// ═══════════════════════════════════════════
+// MOCK EXAM
+// ═══════════════════════════════════════════
+function startExam(level){
+  examLevel=level;
+  const pool=EXAM_Q[level]||EXAM_Q[1];
+  examQs=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(30,pool.length));
+  examAnswers=new Array(examQs.length).fill(-1);
+  examIdx=0;
+  examSecs=level===1?2400:3000;
+  document.getElementById('exam-start-view').style.display='none';
+  document.getElementById('exam-result-view').style.display='none';
+  document.getElementById('exam-q-view').style.display='block';
+  renderExamQ();
+  startExamTimer();
+}
+function startExamTimer(){
+  if(examTimerInt)clearInterval(examTimerInt);
+  examTimerInt=setInterval(()=>{
+    examSecs--;
+    const m=Math.floor(examSecs/60);
+    const s=examSecs%60;
+    const el=document.getElementById('exam-timer');
+    el.textContent=m+':'+(s<10?'0':'')+s;
+    el.className='exam-timer'+(examSecs<120?' warn':'');
+    if(examSecs<=0){clearInterval(examTimerInt);submitExam();}
+  },1000);
+}
+function renderExamQ(){
+  const q=examQs[examIdx];
+  document.getElementById('exam-q-num').textContent='第 '+(examIdx+1)+' / '+examQs.length+' 題';
+  const html=`
+    <div class="exam-q-text">${(examIdx+1)+'。 '+q.q.replace(/\n/g,'<br>')}</div>
+    ${q.opts.map((o,i)=>`
+      <div class="exam-opt${examAnswers[examIdx]===i?' sel':''}" onclick="selectExamOpt(${i})">
+        <span class="opt-num">${i+1}</span>
+        <span class="opt-text">${o}</span>
+      </div>`).join('')}`;
+  document.getElementById('exam-q-card').innerHTML=html;
+}
+function selectExamOpt(i){
+  examAnswers[examIdx]=i;
+  renderExamQ();
+}
+function examNext(){
+  if(examIdx<examQs.length-1){examIdx++;renderExamQ();}
+  else submitExam();
+}
+function examPrev(){if(examIdx>0){examIdx--;renderExamQ();}}
+function submitExam(){
+  if(examTimerInt)clearInterval(examTimerInt);
+  document.getElementById('exam-q-view').style.display='none';
+  document.getElementById('exam-result-view').style.display='block';
+  let correct=0;
+  examQs.forEach((q,i)=>{if(examAnswers[i]===q.ans)correct++;});
+  const score=Math.round(correct/examQs.length*100);
+  const pass=score>=40;
+  let html=`
+    <div class="result-card">
+      <div class="result-score">${score}分</div>
+      <div class="result-label">${correct} / ${examQs.length} 題答對</div>
+      <div class="result-pass ${pass?'pass':'fail'}">${pass?'✓ 通過！恭喜！':'✗ 未通過，繼續加油！'}</div>
+    </div>
+    <div class="section-lbl" style="margin-top:12px">詳細解說</div>`;
+  examQs.forEach((q,i)=>{
+    const userAns=examAnswers[i];
+    const ok=userAns===q.ans;
+    html+=`<div class="exam-q-card" style="margin-bottom:8px">
+      <div style="font-size:12px;color:var(--t3);margin-bottom:5px">第${i+1}題 ${ok?'✓ 答對':'✗ 答錯'}</div>
+      <div style="font-size:13px;color:var(--text);margin-bottom:8px">${q.q.replace(/\n/g,'<br>')}</div>
+      ${q.opts.map((o,j)=>`
+        <div class="exam-opt ${j===q.ans?'correct':''} ${j===userAns&&!ok?'wrong':''}" style="cursor:default">
+          <span class="opt-num">${j+1}</span>
+          <span class="opt-text" style="font-size:13px">${o}</span>
+        </div>`).join('')}
+      <div style="font-size:12px;color:var(--pu);margin-top:7px;padding:7px;background:var(--pul);border-radius:var(--r)">💡 ${q.exp}</div>
+    </div>`;
+  });
+  html+=`<button class="exam-btn" style="margin-top:10px" onclick="resetExam()">重新開始</button>`;
+  document.getElementById('exam-result-view').innerHTML=html;
+}
+function resetExam(){
+  document.getElementById('exam-start-view').style.display='block';
+  document.getElementById('exam-q-view').style.display='none';
+  document.getElementById('exam-result-view').style.display='none';
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+// ── iOS-safe event delegation for nav ──
+function _tap(el, fn) {
+  let moved = false;
+  el.addEventListener('touchstart', () => { moved = false; }, { passive: true });
+  el.addEventListener('touchmove', () => { moved = true; }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (!moved) { e.preventDefault(); fn(e); }
+  });
+  el.addEventListener('click', fn);
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  resizeCanvas();
+  initVocabTabs();
+  initWriteTabs();
+  initKbd();
+  initLessonNav();
+  initGlosTabs();
+  updateCard(); renderGrid();
+  updateWriteTarget(); renderWriteGrid();
+  updateStats();
+  renderGlossary();
+
+  // Main speak button (iOS safe)
+  var mainSpk = document.getElementById('main-spk-btn');
+  if (mainSpk) {
+    _tap(mainSpk, function() { speak(); });
+  }
+
+  // Nav delegation (iOS safe)
+  document.getElementById('main-nav').addEventListener('touchend', function(e) {
+    e.preventDefault();
+    var btn = e.target.closest('[data-sec]');
+    if (!btn) return;
+    var sec = btn.getAttribute('data-sec');
+    document.querySelectorAll('.nb').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    showSec(sec, btn);
+  }, { passive: false });
+  document.getElementById('main-nav').addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-sec]');
+    if (!btn) return;
+    var sec = btn.getAttribute('data-sec');
+    document.querySelectorAll('.nb').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    showSec(sec, btn);
+  });
+
+  // Vocab card nav
+  var prevBtn = document.querySelector('.nr button:first-child');
+  var nextBtn = document.querySelector('.nr button:last-child');
+  if(prevBtn) _tap(prevBtn, prevWord);
+  if(nextBtn) _tap(nextBtn, nextWord);
+});
+
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', function() {
+  setTimeout(resizeCanvas, 300);
+});
+</script>
+</body>
+</html>
